@@ -1,1 +1,22 @@
-{"quadros":96,"res":"1280x720","amostras":48,"motor":"Cycles CPU (20 núcleos, DGX Spark ARM64)","blender":"4.0.2","segundos_render":740,"duracao_video_s":4}
+{
+ "v1_rodas_sem_eixo": {
+  "quadros": 96,
+  "res": "1280x720",
+  "amostras": 48,
+  "motor": "Cycles CPU (20 núcleos, DGX Spark ARM64)",
+  "blender": "4.0.2",
+  "segundos_render": 740,
+  "duracao_video_s": 4
+ },
+ "v2_atual": {
+  "quadros": 96,
+  "res": "1280x720",
+  "amostras": 48,
+  "motor": "Cycles CPU (20 núcleos, DGX Spark ARM64)",
+  "blender": "4.0.2",
+  "segundos_render": 780,
+  "duracao_video_s": 4,
+  "data": "2026-11-28",
+  "mudou": "eixo, suportes e rodas com raios girando; entra de frente sem derrapar"
+ }
+}

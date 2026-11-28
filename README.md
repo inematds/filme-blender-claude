@@ -10,7 +10,7 @@
 Neste kit gratuito, o Claude Code escreve o código e o Blender transforma em filme. Ele traz:
 
 - **3 filmes prontos**: A Garra, A Equipe da Madrugada e O Salto, em português;
-- **um atlas de 14 estilos 3D** em 7 famílias, cada um com a sua receita;
+- **um atlas de 14 estilos 3D** em 7 famílias, cada um com a sua receita e um clipe feito com código;
 - **um guia de personagens**: 6 decisões e 5 receitas.
 
 Você decide e aprova; quem opera o Blender é o Claude. Guia completo: https://inematds.github.io/filme-blender-claude/guia/
@@ -52,6 +52,7 @@ Leia o repositório https://github.com/inematds/filme-blender-claude (o README, 
 | `ESTILOS.md` | atlas de estilos em 7 famílias: receita de forma, material, luz, câmera e movimento + prompt-base |
 | `PERSONAGENS.md` | as 6 decisões de um personagem e 5 receitas (robô de brinquedo, massinha, low-poly, papel, mascote) |
 | `PREPARO.md` | o que instalar e os dois jeitos de ligar o Claude ao Blender (MCP ou script) |
+| `clipes/` | clipe de 6 s de cada estilo, feito só com código three.js (`clipes/estilos/NN-nome.js`) + o render em MP4 (`clipes/render.mjs`) |
 | `exemplos/robo_prova.py` | robozinho feito só com código no Blender, sem baixar nada |
 | `prova/medida.json` | o tempo real do render da prova |
 | `LIMITES.md` | o que não foi testado aqui |
@@ -61,8 +62,13 @@ Leia o repositório https://github.com/inematds/filme-blender-claude (o README, 
 ```bash
 blender -b -P exemplos/robo_prova.py -- --saida /tmp/robo_ --res 960x540 --amostras 24 --still
 ```
+
+Clipe de um estilo (Node 18+, playwright e ffmpeg):
+```bash
+node clipes/render.mjs 01-lowpoly /tmp/estilo-01.mp4
+```
 Gera `/tmp/robo_still.png`. Aqui (Blender 4.0.2, só CPU) um quadro desses sai em ~2 s; a animação de 4 s em
-1280×720 levou 740 s (`prova/medida.json`).
+1280×720 levou 780 s na versão atual (a 1ª versão, sem eixo nas rodas, levou 740 s) (`prova/medida.json`).
 
 ## Licença
 

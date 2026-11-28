@@ -395,6 +395,8 @@
   .est[hidden]{display:none}
   .est:hover{border-color:var(--dash)}
   .est figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+  .est video{display:block;width:100%;height:100%;object-fit:cover}
+  .est .codigo{font-size:.78rem;margin:0;opacity:.75}
   .est img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
   @media (hover:hover) and (prefers-reduced-motion:no-preference){.est:hover img{transform:scale(1.05)}}
   .est figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,var(--sombra-img));color:var(--sobre-img);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -485,7 +487,7 @@
 <ul class="fatos">
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>A free and open kit. No 3D knowledge needed: you fill in a request and approve.</span></li>
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>You need Claude Code (paid Claude plan) and Blender, which is free.</span></li>
-<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Measured: a 4-second little robot rendered (generated frame by frame) in 740 s, on the processor only, with no graphics card. Full films have not been tested here yet.</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Measured: a 4-second little robot rendered (generated frame by frame) in 780 s (current version), on the processor only, with no graphics card. Full films have not been tested here yet.</span></li>
 </ul>
 </div>
 <figure class="f1 ilus"><video aria-label="Little toy robot made with code only in Blender: it rolls in across the table and stops, looking at the camera" autoplay="" loop="" muted="" playsinline="" poster="../assets/robo-prova-capa.jpg" preload="metadata"><source src="../assets/robo-topo.mp4" type="video/mp4"/></video><span class="selo-ilus real">Made here, with code only · 4 s</span></figure>
@@ -686,7 +688,7 @@ drawing it. Ask before installing, downloading or spending anything.</pre></div>
 <section id="estilos"><div class="wrap">
 <p class="kicker">The 7 families</p>
 <h2>14 3D styles, each with its own recipe</h2>
-<p class="sub">Choose by what you want to explain. No style downloads models or textures: everything is born from simple shapes. The images are illustrations.</p>
+<p class="sub">Choose by what you want to explain. No style downloads models or textures: everything is born from simple shapes. Each clip below was made here, with code only, in three.js (a way to make 3D that runs right in the browser, good for quick samples). Your film comes out of Blender, with more realism.</p>
 <div aria-label="Filter by family" class="filtros" role="group">
 <button aria-pressed="true" data-desc="The 14 styles, in family order." data-fam="todas" type="button">All</button>
 <button aria-pressed="false" data-desc="Family 1: takes an abstract idea and turns it into something you can touch." data-fam="1" type="button">1 · Idea becomes object</button>
@@ -699,50 +701,64 @@ drawing it. Ask before installing, downloading or spending anything.</pre></div>
 </div>
 <p aria-live="polite" class="fam-desc" id="famDesc">The 14 styles, in family order.</p>
 <div class="atlas" id="atlas">
-<article class="est" data-fam="1"><figure><img alt="Breakfast made of paper cards in an open pop-up book" height="941" loading="lazy" src="../assets/estilo-02-popup.jpg" width="1672"/><figcaption><b>Paper pop-up</b><span>Family 1</span></figcaption></figure>
+<article class="est" data-fam="1"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-02.jpg" aria-label="Style clip: Breakfast made of paper cards in an open pop-up book"><source src="../assets/clipes/estilo-02.mp4" type="video/mp4"></video><figcaption><b>Paper pop-up</b><span>Family 1</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>story, recipe, step by step.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/02-popup.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>open book, standing cut-out cards in layers.</dd><dt>Material</dt><dd>matte paper, 3–4 flat colors.</dd><dt>Light</dt><dd>warm lamp; the shadow between layers gives depth.</dd><dt>Camera</dt><dd>from above at 45°, moving in slowly.</dd><dt>Motion</dt><dd>pieces pop up on springs.</dd></dl></details></div></article>
-<article class="est" data-fam="1"><figure><img alt="Neon sign of a prism splitting light into a rainbow on a brick wall" height="941" loading="lazy" src="../assets/estilo-07-neon.jpg" width="1672"/><figcaption><b>Neon on the wall</b><span>Family 1</span></figcaption></figure>
+<article class="est" data-fam="1"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-07.jpg" aria-label="Style clip: Neon sign of a prism splitting light into a rainbow on a brick wall"><source src="../assets/clipes/estilo-07.mp4" type="video/mp4"></video><figcaption><b>Neon on the wall</b><span>Family 1</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>opening, punchline, concept in one word.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/07-neon.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>glass tubes forming icons and phrases.</dd><dt>Material</dt><dd>colorful glow; dark brick, wet floor.</dd><dt>Light</dt><dd>only the tubes themselves.</dd><dt>Camera</dt><dd>front view, sliding sideways.</dd><dt>Motion</dt><dd>lights up in parts, blinking.</dd></dl></details></div></article>
-<article class="est" data-fam="2"><figure><img alt="Glass marble run on wooden tracks, like a product commercial" height="941" loading="lazy" src="../assets/estilo-09-marble.jpg" width="1672"/><figcaption><b>Marble run</b><span>Family 2</span></figcaption></figure>
+<article class="est" data-fam="2"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-09.jpg" aria-label="Style clip: Glass marble run on wooden tracks, like a product commercial"><source src="../assets/clipes/estilo-09.mp4" type="video/mp4"></video><figcaption><b>Marble run</b><span>Family 2</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>flow, funnel, "how it works on the inside".</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/09-marble.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>tracks and little hatches; each marble is an order.</dd><dt>Material</dt><dd>varnished wood, brass, glass.</dd><dt>Light</dt><dd>commercial-style: a strong rim light from behind.</dd><dt>Camera</dt><dd>follows the little ball.</dd><dt>Motion</dt><dd>real physics.</dd></dl></details></div></article>
-<article class="est" data-fam="3"><figure><img alt="Stacks of clay coins growing on a table, like stop-motion" height="941" loading="lazy" src="../assets/estilo-03-massinha.jpg" width="1672"/><figcaption><b>Clay</b><span>Family 3</span></figcaption></figure>
+<article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-03.jpg" aria-label="Style clip: Stacks of clay coins growing on a table, like stop-motion"><source src="../assets/clipes/estilo-03.mp4" type="video/mp4"></video><figcaption><b>Clay</b><span>Family 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>money, growth, scary topics.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/03-massinha.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>chubby, a little crooked.</dd><dt>Material</dt><dd>modeling clay with fingerprints.</dd><dt>Light</dt><dd>one soft light and a reflector.</dd><dt>Camera</dt><dd>fixed, like in stop-motion.</dd><dt>Motion</dt><dd>12 frames per second.</dd></dl></details></div></article>
-<article class="est" data-fam="3"><figure><img alt="Glass bottles with red and gold liquids on a dark stone table" height="941" loading="lazy" src="../assets/estilo-12-vidro.jpg" width="1672"/><figcaption><b>Glass and light</b><span>Family 3</span></figcaption></figure>
+<article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-12.jpg" aria-label="Style clip: Glass bottles with red and gold liquids on a dark stone table"><source src="../assets/clipes/estilo-12.mp4" type="video/mp4"></video><figcaption><b>Glass and light</b><span>Family 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>proportion, mixing, recipe ("how much of each").</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/12-vidro.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>flasks and tubes with liquids.</dd><dt>Material</dt><dd>glass that bends light; dark stone.</dd><dt>Light</dt><dd>a background that glows behind the glass.</dd></dl></details></div></article>
-<article class="est" data-fam="3"><figure><img alt="Vegetable garden made of little cubes on a dark base" height="941" loading="lazy" src="../assets/estilo-14-voxel.jpg" width="1672"/><figcaption><b>Voxel</b><span>Family 3</span></figcaption></figure>
+<article class="est" data-fam="3"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-14.jpg" aria-label="Style clip: Vegetable garden made of little cubes on a dark base"><source src="../assets/clipes/estilo-14.mp4" type="video/mp4"></video><figcaption><b>Voxel</b><span>Family 3</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>gradual construction, games, growth.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/14-voxel.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>little cubes, each in a slightly different shade.</dd></dl></details></div></article>
-<article class="est" data-fam="4"><figure><img alt="Pen with all its parts separated in midair, numbered, on a light background" height="941" loading="lazy" src="../assets/estilo-08-explodida.jpg" width="1672"/><figcaption><b>Exploded view</b><span>Family 4</span></figcaption></figure>
+<article class="est" data-fam="4"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-08.jpg" aria-label="Style clip: Pen with all its parts separated in midair, numbered, on a light background"><source src="../assets/clipes/estilo-08.mp4" type="video/mp4"></video><figcaption><b>Exploded view</b><span>Family 4</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>"what's inside", features of a product.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/08-explodida.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>the product opens up; each part freezes in midair.</dd><dt>Material</dt><dd>the real thing; seamless light background.</dd><dt>Extra</dt><dd>numbered circle and a line to the name.</dd></dl></details></div></article>
-<article class="est" data-fam="5"><figure><img alt="Work desk drawn in white lines on blueprint paper" height="941" loading="lazy" src="../assets/estilo-05-blueprint.jpg" width="1672"/><figcaption><b>Blueprint</b><span>Family 5</span></figcaption></figure>
+<article class="est" data-fam="5"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-05.jpg" aria-label="Style clip: Work desk drawn in white lines on blueprint paper"><source src="../assets/clipes/estilo-05.mp4" type="video/mp4"></video><figcaption><b>Blueprint</b><span>Family 5</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>posture, measurements, design, "done the right way".</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/05-blueprint.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>white lines, dashes, a grid and a stamp.</dd><dt>Material</dt><dd>blue paper with creases.</dd><dt>Motion</dt><dd>the lines draw themselves and become volume.</dd></dl></details></div></article>
-<article class="est" data-fam="5"><figure><img alt="White scale model of a house with an orange sun casting rays on the roof" height="941" loading="lazy" src="../assets/estilo-13-maquete.jpg" width="1672"/><figcaption><b>White scale model</b><span>Family 5</span></figcaption></figure>
+<article class="est" data-fam="5"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-13.jpg" aria-label="Style clip: White scale model of a house with an orange sun casting rays on the roof"><source src="../assets/clipes/estilo-13.mp4" type="video/mp4"></video><figcaption><b>White scale model</b><span>Family 5</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>energy, architecture, the path something takes.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/13-maquete.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>white cardstock and foam.</dd><dt>Color</dt><dd>just one, for what you're explaining.</dd></dl></details></div></article>
-<article class="est" data-fam="6"><figure><img alt="Miniature neighborhood on a floating block of earth, with a van on the road" height="941" loading="lazy" src="../assets/estilo-04-diorama.jpg" width="1672"/><figcaption><b>Tiny diorama</b><span>Family 6</span></figcaption></figure>
+<article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-04.jpg" aria-label="Style clip: Miniature neighborhood on a floating block of earth, with a van on the road"><source src="../assets/clipes/estilo-04.mp4" type="video/mp4"></video><figcaption><b>Tiny diorama</b><span>Family 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>customer journey, delivery, stages on a map.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/04-diorama.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>a world on a floating block.</dd><dt>Material</dt><dd>matte paint, few colors.</dd><dt>Camera</dt><dd>from above, shallow focus, following a vehicle.</dd></dl></details></div></article>
-<article class="est" data-fam="6"><figure><img alt="Toy theater with a velvet curtain and a cardboard airplane over dunes" height="941" loading="lazy" src="../assets/estilo-06-palco.jpg" width="1672"/><figcaption><b>Paper stage</b><span>Family 6</span></figcaption></figure>
+<article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-06.jpg" aria-label="Style clip: Toy theater with a velvet curtain and a cardboard airplane over dunes"><source src="../assets/clipes/estilo-06.mp4" type="video/mp4"></video><figcaption><b>Paper stage</b><span>Family 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>period story, biography, "once upon a time".</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/06-palco.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>toy theater with layered cutouts.</dd><dt>Light</dt><dd>a spotlight; everything else dark.</dd><dt>Extra</dt><dd>an easel holds the caption.</dd></dl></details></div></article>
-<article class="est" data-fam="6"><figure><img alt="Circuit board seen as a city at night, with golden traces as streets" height="941" loading="lazy" src="../assets/estilo-11-circuito.jpg" width="1672"/><figcaption><b>Circuit city</b><span>Family 6</span></figcaption></figure>
+<article class="est" data-fam="6"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-11.jpg" aria-label="Style clip: Circuit board seen as a city at night, with golden traces as streets"><source src="../assets/clipes/estilo-11.mp4" type="video/mp4"></video><figcaption><b>Circuit city</b><span>Family 6</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>how information travels, processor, network.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/11-circuito.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>chips are buildings, traces are streets.</dd><dt>Motion</dt><dd>pulses of light along the traces; low drone camera.</dd></dl></details></div></article>
-<article class="est" data-fam="7"><figure><img alt="Mountain, lake and pine trees made of flat facets, each triangle in its own shade" height="941" loading="lazy" src="../assets/estilo-01-lowpoly.jpg" width="1672"/><figcaption><b>Low-poly</b><span>Family 7</span></figcaption></figure>
+<article class="est" data-fam="7"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-01.jpg" aria-label="Style clip: Mountain, lake and pine trees made of flat facets, each triangle in its own shade"><source src="../assets/clipes/estilo-01.mp4" type="video/mp4"></video><figcaption><b>Low-poly</b><span>Family 7</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>nature, cycles, geography.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/01-lowpoly.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>Shape</dt><dd>flat facets, each triangle in its own shade.</dd><dt>Palette</dt><dd>sand, coral, sea green.</dd></dl></details></div></article>
-<article class="est" data-fam="7"><figure><img alt="Windmill in a wheat field at sunset, in thick brushstrokes" height="941" loading="lazy" src="../assets/estilo-10-pintura.jpg" width="1672"/><figcaption><b>Oil painting</b><span>Family 7</span></figcaption></figure>
+<article class="est" data-fam="7"><figure><video class="est-clipe" muted loop playsinline preload="none" width="960" height="540" poster="../assets/clipes/estilo-10.jpg" aria-label="Style clip: Windmill in a wheat field at sunset, in thick brushstrokes"><source src="../assets/clipes/estilo-10.mp4" type="video/mp4"></video><figcaption><b>Oil painting</b><span>Family 7</span></figcaption></figure>
 <div class="corpo"><p class="bom"><span>Good for</span>history, landscape, poetic tone.</p>
+<p class="codigo"><a href="https://github.com/inematds/filme-blender-claude/blob/main/clipes/estilos/10-pintura.js" rel="noopener" target="_blank">See the clip's code</a></p>
 <details><summary>See the recipe</summary><dl><dt>How</dt><dd>the 3D scene goes through a thick brushstroke filter.</dd></dl></details></div></article>
 </div>
-<p class="nota">There are 14 styles with an image; the kit's atlas adds two more with only the written recipe: the production line and the screen on the object (the one from Film 1).</p>
+<p class="nota">There are 14 styles with a clip; the kit's atlas adds two more with only the written recipe: the production line and the screen on the object (the one from Film 1).</p>
 </div></section>
 <!-- ========== PERSONAGENS ========== -->
 <section id="personagens"><div class="wrap">
@@ -813,7 +829,7 @@ First show me a sheet with it from the front, from the side and in an action pos
 <div class="duas">
 <div class="bloco">
 <h3>What was measured</h3>
-<p class="medido">4 seconds of a little robot at 1280 × 720: 740 s of render time, on the processor only (20 cores), with no graphics card. On an ordinary laptop it may take much longer.</p>
+<p class="medido">4 seconds of a little robot at 1280 × 720: 780 s of render time (current version), on the processor only (20 cores), with no graphics card. On an ordinary laptop it may take much longer.</p>
 <p class="mut">A 60 to 75 second film with a full set takes hours: an estimate, not measured here. With a compatible graphics card, it should drop a lot.</p>
 </div>
 <div class="bloco">
@@ -905,7 +921,7 @@ First show me a sheet with it from the front, from the side and in an action pos
 <p class="kicker">Measured</p>
 <h2>Measured in this kit: the little robot test</h2>
 <div class="numeros n5">
-<div class="numero"><b>740 s</b><span>of render time on a 20-core processor, with no graphics card. On an ordinary laptop, expect it to take longer.</span></div>
+<div class="numero"><b>780 s</b><span>of render time on a 20-core processor, with no graphics card. On an ordinary laptop, expect it to take longer.</span></div>
 <div class="numero"><b>96</b><span>frames: 4 seconds of film.</span></div>
 <div class="numero"><b>1280×720</b><span>of resolution.</span></div>
 <div class="numero"><b>48</b><span>samples per point: more samples, a cleaner image and a slower render.</span></div>
@@ -1018,6 +1034,15 @@ First show me a sheet with it from the front, from the side and in an action pos
 <script>
 (function(){var a=document.getElementById('topoCopiar'),t=document.getElementById('pedidoTxt');
 if(a&&t&&navigator.clipboard){a.addEventListener('click',function(){navigator.clipboard.writeText(t.innerText).then(function(){var b=document.getElementById('copiar');if(b){var l=b.querySelector('.lb');if(l){l.textContent='Copied ✓';setTimeout(function(){l.textContent='Copy'},2500)}}}).catch(function(){})})}})();
+</script>
+<script>
+/* clipes do atlas: tocam só quando o card aparece na tela; com "reduzir movimento", ficam parados com controles */
+(function(){var vs=[].slice.call(document.querySelectorAll('video.est-clipe'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs.forEach(function(v){v.controls=true});return}
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='auto';v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(function(){})}else v.pause()})},{threshold:.35});
+vs.forEach(function(v){io.observe(v)})})();
 </script>
 </body>
 </html>

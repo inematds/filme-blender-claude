@@ -14,6 +14,7 @@ ap.add_argument("--res", default="1280x720")
 ap.add_argument("--amostras", type=int, default=48)
 ap.add_argument("--motor", default="CYCLES")
 ap.add_argument("--still", action="store_true")
+ap.add_argument("--quadro", type=int, default=0, help="com --still: qual quadro (padrão 60%% do filme)")
 a = ap.parse_args(argv)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -70,13 +71,30 @@ for x in (-0.12, 0.12):
     o.scale = (1, 0.3, 1.25); olhos.append(o)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.22, location=(0, 0, 1.0)); obj_ativo(BORRACHA, "antena")
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=(0, 0, 1.13)); bola = obj_ativo(DESTAQUE, "bola")
-for x in (-0.36, 0.36):
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.15, depth=0.08, location=(x, 0.02, 0.17), rotation=(0, math.pi / 2, 0))
-    obj_ativo(BORRACHA, "roda"); bisel(bpy.context.active_object, 0.02, 3)
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.3)); base = obj_ativo(DESTAQUE, "base")
 base.scale = (0.5, 0.36, 0.08); bisel(base, 0.03, 4)
+# eixo de verdade: barra que atravessa a base + dois suportes que descem da base até o eixo
+bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.78, location=(0, 0.02, 0.17), rotation=(0, math.pi / 2, 0))
+obj_ativo(BORRACHA, "eixo")
+for x in (-0.2, 0.2):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.02, 0.225)); sup = obj_ativo(DESTAQUE, "suporte")
+    sup.scale = (0.06, 0.1, 0.13); bisel(sup, 0.015, 3)
 for o in list(sc.objects):
     if o.type == "MESH": o.parent = raiz
+# rodas presas no eixo (encostam na mesa) e girando enquanto o robô anda
+rodas = []
+for x in (-0.33, 0.33):
+    giro = bpy.data.objects.new("giro_roda", None); sc.collection.objects.link(giro)
+    giro.parent = raiz; giro.location = (x, 0.02, 0.17); rodas.append(giro)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.15, depth=0.08, location=(0, 0, 0), rotation=(0, math.pi / 2, 0))
+    r_ = obj_ativo(BORRACHA, "roda"); bisel(r_, 0.02, 3); r_.parent = giro
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=0.1, location=(0, 0, 0), rotation=(0, math.pi / 2, 0))
+    c_ = obj_ativo(DESTAQUE, "calota"); c_.parent = giro
+    for k in range(3):  # raios amarelos na face de fora: é o que mostra a roda girando
+        ang = k * 2 * math.pi / 3
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(math.copysign(0.042, x), 0.065 * math.cos(ang), 0.065 * math.sin(ang)),
+                                        rotation=(ang, 0, 0))
+        rr = obj_ativo(DESTAQUE, "raio"); rr.scale = (0.01, 0.022, 0.13); rr.parent = giro
 
 # ---------- cenário: mesa de madeira e parede ----------
 bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0.02)); obj_ativo(MADEIRA, "mesa")
@@ -110,9 +128,14 @@ t = cam.constraints.new("TRACK_TO"); t.target = alvo; t.track_axis = "TRACK_NEGA
 N = a.quadros; sc.frame_start = 1; sc.frame_end = N; sc.render.fps = 24
 def chave(o, attr, q, v):
     setattr(o, attr, v); o.keyframe_insert(attr, frame=q)
-chave(raiz, "location", 1, (1.6, -0.2, 0)); chave(raiz, "rotation_euler", 1, (0, 0, math.radians(70)))
-chave(raiz, "location", int(N * 0.55), (0, 0, 0)); chave(raiz, "rotation_euler", int(N * 0.55), (0, 0, math.radians(8)))
+# entra de frente, em linha reta (frente = -Y local; rumo -97° aponta de (1.6,-0.2) para (0,0)), sem derrapar
+chave(raiz, "location", 1, (1.6, -0.2, 0)); chave(raiz, "rotation_euler", 1, (0, 0, math.radians(-97)))
+chave(raiz, "location", int(N * 0.55), (0, 0, 0)); chave(raiz, "rotation_euler", int(N * 0.55), (0, 0, math.radians(-97)))
+# parado, gira no lugar para olhar a câmera
+chave(raiz, "rotation_euler", int(N * 0.7), (0, 0, math.radians(8)))
 chave(raiz, "rotation_euler", N, (0, 0, math.radians(-4)))
+for g in rodas:  # roda gira o quanto anda: 1,61 m / raio 0,15 m
+    chave(g, "rotation_euler", 1, (0, 0, 0)); chave(g, "rotation_euler", int(N * 0.55), (1.61 / 0.15, 0, 0))
 chave(cam, "location", 1, (1.4, -5.2, 1.25)); chave(cam, "location", N, (0.5, -4.2, 1.0))
 for o in olhos:  # piscada no fim
     for q, s in ((int(N * 0.7), 1.25), (int(N * 0.74), 0.12), (int(N * 0.78), 1.25)):
@@ -130,6 +153,6 @@ sc.view_settings.exposure = -0.3
 r.filepath = a.saida; r.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
 if a.still:
-    sc.frame_set(int(N * 0.6)); r.filepath = a.saida + "still.png"; bpy.ops.render.render(write_still=True)
+    sc.frame_set(a.quadro or int(N * 0.6)); r.filepath = a.saida + "still.png"; bpy.ops.render.render(write_still=True)
 else:
     bpy.ops.render.render(animation=True)

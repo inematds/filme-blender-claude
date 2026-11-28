@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>clipe de estilo</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<script type="module">
+// Uma página para todos os estilos: clipe.html?e=01-lowpoly carrega estilos/01-lowpoly.js.
+// Cada estilo exporta montar(THREE, {cena, camera, renderer, L, A}) e devolve quadro(t) (t em segundos).
+// O tempo vem de fora (render.mjs chama window.render(t)): o clipe sai igual em qualquer máquina.
+// Aberta no navegador sem o render.mjs, toca sozinha em loop.
+import * as THREE from 'three';
+const p = new URLSearchParams(location.search);
+const nome = p.get('e') || '01-lowpoly';
+const L = Number(p.get('w') || 960), A = Number(p.get('h') || 540);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(L, A);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const cena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, L / A, 0.1, 200);
+const mod = await import(`./estilos/${nome}.js`);
+const quadro = await mod.montar(THREE, { cena, camera, renderer, L, A });
+window.DURACAO = mod.duracao || 6;
+window.render = t => { quadro(t); (window.posRender || (() => renderer.render(cena, camera)))(); };
+window.pronto = true;
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  const loop = () => { window.render(((performance.now() - t0) / 1000) % window.DURACAO); requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>
