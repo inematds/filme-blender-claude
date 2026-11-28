@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+
+<!--
+  Guia (PT) do kit "Filme por receita" (filme-blender-claude). Versões: en/ e es/ (outra etapa).
+  Base: CSS, nav e JS copiados da referência viva inematds/espera-sem-voce (padrão de guia v2).
+  Números: só prova/medida.json (28/11/2026). Limites: LIMITES.md.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Filme por receita — o Claude Code monta o seu filme 3D no Blender, sem gerador de vídeo</title>
+<meta content="Kit grátis do INEMA. Você descreve o filme e o Claude Code monta um comercial 3D inteiro no Blender, o programa de 3D grátis, só escrevendo código. 3 filmes prontos, 14 estilos 3D e um guia de personagens." name="description"/>
+<meta content="Filme por receita — o Claude monta o seu filme 3D no Blender" property="og:title"/>
+<meta content="Você descreve o filme. O Claude monta no Blender. Sem gerador de vídeo. Kit grátis no inema.club, direto na internet." property="og:description"/>
+<meta content="https://inematds.github.io/filme-blender-claude/guia/assets/banner.jpg" property="og:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero figure.ilus{position:relative}
+  .selo-ilus{position:absolute;left:10px;top:10px;z-index:2;background:rgba(12,12,16,.78);color:#fff;font:600 .72rem/1 Inter,sans-serif;padding:6px 9px;border-radius:999px;letter-spacing:.02em}
+  .hero .f2 .selo-ilus{top:auto;bottom:10px;left:auto;right:10px}
+  .selo-ilus.real{top:auto;bottom:10px;background:var(--amb);color:#0c0c10}
+  .hero .f1 video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+  details.pedido-filme{margin-top:12px}details.pedido-filme summary{cursor:pointer;color:var(--amb);font-weight:600}
+  details.pedido-filme pre{max-height:320px;overflow:auto;white-space:pre-wrap}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* ===== filme-blender-claude: acréscimos sobre a referência ===== */
+  :root{--sobre-img:#f3f3f6;--sombra-img:rgba(8,8,12,.88)}
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .hero .f2{align-self:start}
+  .hero .wrap{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);column-gap:40px}
+  @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr} }
+  .marcao .vigia{font-size:clamp(1.6rem,3.3vw,2.35rem)}
+  .marcao .esp.repo{text-transform:none;letter-spacing:.01em;font-size:clamp(.95rem,1.5vw,1.05rem)}
+  .hero .f1 img{aspect-ratio:3/2}
+  .passo .quem{grid-template-columns:118px minmax(0,1fr)}
+  @media (max-width:480px){ .passo .quem{grid-template-columns:1fr} }
+  /* topo: GitHub e tema ao lado do idioma */
+  .topo-dir{display:inline-flex;align-items:center;gap:10px}
+  .ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer}
+  .ico svg{width:17px;height:17px}
+  .ico:hover{color:var(--txt);border-color:var(--mut)}
+  /* para quem: 4 cartões */
+  .publicos.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .quem-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--bg2)}
+  /* 3 filmes: imagem com câmera lenta */
+  .filmes .jeito-l{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .film{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--bg2);position:relative}
+  .film img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);will-change:transform}
+  .film figcaption{position:absolute;left:10px;bottom:10px;font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sobre-img);background:var(--sombra-img);padding:.35em .6em;border-radius:6px}
+  .preenche{font:600 .8rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+  .nota{color:var(--mut);font-size:.9rem;margin-top:14px;max-width:52em}
+  /* atlas */
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .filtros button{font:600 .85rem/1.2 Sora,sans-serif;padding:.55em .95em;min-height:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer}
+  .filtros button:hover{border-color:var(--mut)}
+  .filtros button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .fam-desc{margin-top:14px;color:var(--mut);min-height:1.6em}
+  .atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+  .est{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+  .est[hidden]{display:none}
+  .est:hover{border-color:var(--dash)}
+  .est figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+  .est img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){.est:hover img{transform:scale(1.05)}}
+  .est figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,var(--sombra-img));color:var(--sobre-img);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .est figcaption b{font:800 1.12rem/1.15 Sora,sans-serif}
+  .est figcaption span{flex:none;font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+  .est .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .est .bom{font-size:.95rem}
+  .est .bom span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:.5em}
+  .est details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+  .est summary{cursor:pointer;font:600 .9rem Sora,sans-serif;color:var(--txt)}
+  .est dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:.92rem}
+  .est dt{font:600 .75rem/1.9 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .est dd{margin:0}
+  /* personagens */
+  .decisoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+  .dec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .dec header{display:flex;align-items:center;gap:12px}
+  .dec .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+  .dec h3{font-size:1.15rem;font-weight:800}
+  .dec .perg{color:var(--mut);font-size:.95rem}
+  .dec .ex{font-size:.95rem;border-top:1px solid var(--line);padding-top:8px}
+  .dec .ex span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:.5em}
+  .receitas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px;margin-top:8px}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .rec figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--bg2)}
+  .rec img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){.rec:hover img{transform:scale(1.05)}}
+  .rec h3{font-size:1.02rem;font-weight:800;margin:12px 14px 6px}
+  .rec p{margin:0 14px 14px;color:var(--mut);font-size:.92rem}
+  /* vídeo em produção e prova */
+  .em-prod{display:flex;gap:16px;align-items:center;margin-top:26px;max-width:640px}
+  .em-prod .play{flex:none;width:56px;height:56px;border-radius:50%;border:1.5px dashed var(--dash);display:grid;place-items:center;color:var(--mut)}
+  .em-prod .play svg{width:22px;height:22px}
+  .numeros.n5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .numeros.n5 .numero b{font-size:clamp(1.6rem,2.6vw,2rem)}
+  .prova-video{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
+  @media (max-width:1000px){ .publicos.q4{grid-template-columns:repeat(2,minmax(0,1fr))} .decisoes{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:900px){ .filmes .jeito-l{grid-template-columns:1fr} }
+  @media (max-width:560px){ .publicos.q4,.decisoes{grid-template-columns:1fr} }
+  @media (max-width:480px){
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .topo-dir{gap:6px} .ico{width:32px;height:32px}
+    .est dl{grid-template-columns:1fr;gap:2px}
+    .est dd{margin-bottom:6px}
+  }
+  @media (prefers-reduced-motion:reduce){ .film img{transform:none} }
+</style>
+<link href="https://inematds.github.io/filme-blender-claude/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/filme-blender-claude/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/filme-blender-claude/guia/es/" hreflang="es" rel="alternate"/></head>
+<body>
+<div class="topo"><div class="wrap">
+<span class="marca">
+<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<span aria-hidden="true" class="sep">-</span>
+<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+</span>
+<nav aria-label="Seções" class="menu">
+<a href="#jeitos">3 filmes</a><a href="#estilos">Estilos</a><a href="#personagens">Personagens</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
+</nav>
+<span class="topo-dir">
+<span aria-label="Idioma" class="lang">
+<a aria-current="true" class="on" href="./" hreflang="pt-BR">PT</a>
+<a href="en/" hreflang="en">EN</a>
+<a href="es/" hreflang="es">ES</a>
+</span>
+<a aria-label="Ver o kit no GitHub" class="ico" href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank" title="GitHub">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+<button aria-label="Trocar tema claro ou escuro" class="ico" data-tema="" title="Tema" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+</span>
+</div></div>
+<!-- ========== TOPO: nome forte + manchete + resumo + ação + banner padrão ========== -->
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="vigia">Filme por receita</span> <span class="esp repo">filme-blender-claude</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Você descreve o filme.</span> <span class="l">O Claude monta no Blender.</span> <span class="l"><em>Sem gerador de vídeo.</em></span></span>
+</h1>
+<p class="lead">Pare de pagar produtora ou gerador de vídeo para ter um comercial 3D. Você cola um pedido e aprova; o Claude Code monta o filme no Blender, o programa de 3D grátis, só escrevendo código. Isso é o filme por receita: 3 filmes prontos, 14 estilos 3D e personagens.</p>
+</div>
+<figure class="f2 ilus"><span class="selo-ilus">Ilustração</span><img alt="Filme por receita: o Claude monta o seu filme 3D no Blender" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar" id="topoCopiar">Copiar o pedido e começar
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a>
+<a class="btn ghost" href="#jeitos">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>Ver os filmes</a>
+</div>
+<ul class="fatos">
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Kit grátis e aberto. Sem saber 3D: você preenche um pedido e aprova.</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Precisa do Claude Code (plano pago do Claude) e do Blender, que é grátis.</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Medido: um robozinho de 4 segundos renderizado (gerado quadro a quadro) em 740 s, só no processador, sem placa de vídeo. Filmes completos ainda não foram testados aqui.</span></li>
+</ul>
+</div>
+<figure class="f1 ilus"><video aria-label="Robozinho de brinquedo feito só com código no Blender: entra rolando sobre a mesa e para olhando para a câmera" autoplay="" loop="" muted="" playsinline="" poster="assets/robo-prova-capa.jpg" preload="metadata"><source src="assets/robo-topo.mp4" type="video/mp4"/></video><span class="selo-ilus real">Feito aqui, só com código · 4 s</span></figure>
+</div></header>
+<main>
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer um filme 3D com cara de comercial para a sua marca, o seu canal ou a sua aula, sem pagar produtora.</strong> Neste kit gratuito, o Claude Code escreve o código e o Blender transforma em filme. Ele traz:</p>
+<ul class="tres-j">
+<li><b>3 filmes prontos</b>: A Garra, A Equipe da Madrugada e O Salto, em português;</li>
+<li><b>um atlas de 14 estilos 3D</b> em 7 famílias, cada um com a sua receita;</li>
+<li><b>um guia de personagens</b>: 6 decisões e 5 receitas.</li>
+</ul>
+<p class="mut">Você decide e aprova; quem opera o Blender é o Claude.</p>
+</div></div></section>
+<!-- ========== PARA QUEM É ========== -->
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos q4">
+<article class="pub"><img alt="Dona de um pequeno negócio vê o comercial 3D da sua marca no computador" class="quem-img" height="506" loading="lazy" src="assets/quem-negocio.jpg" width="760"/>
+<h3>Você tem um pequeno negócio</h3>
+<p>Quer um comercial da sua marca sem contratar produtora. O Claude lê o seu site e termina o filme na sua logo.</p>
+<p class="usa">Usa: <b>A Garra</b></p></article>
+<article class="pub"><img alt="Criador de conteúdo com o mascote 3D do seu canal na tela" class="quem-img" height="506" loading="lazy" src="assets/quem-criador.jpg" width="760"/>
+<h3>Você cria conteúdo</h3>
+<p>Quer um mascote ou uma vinheta só do seu canal, com cara própria, não um boneco genérico.</p>
+<p class="usa">Usa: <b>os personagens</b> e A Equipe da Madrugada</p></article>
+<article class="pub"><img alt="Professor mostra uma explicação em 3D para a turma" class="quem-img" height="506" loading="lazy" src="assets/quem-professor.jpg" width="760"/>
+<h3>Você dá aula</h3>
+<p>Quer explicar em 3D: um ciclo da natureza em low-poly, uma receita em pop-up, a energia numa maquete.</p>
+<p class="usa">Usa: <b>o atlas de estilos</b></p></article>
+<article class="pub"><img alt="Pessoa acompanha no computador o Claude montando uma cena 3D" class="quem-img" height="506" loading="lazy" src="assets/quem-dev.jpg" width="760"/>
+<h3>Você já usa o Claude Code</h3>
+<p>Quer o caminho sem janela: o Blender roda sozinho e cada cena fica guardada em arquivo.</p>
+<p class="usa">Usa: <b>a prova do robozinho</b></p></article>
+</div>
+</div></section>
+<!-- ========== COMO FUNCIONA: 5 passos ========== -->
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Filme por receita: do pedido ao filme 3D, passo a passo" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Como o filme sai, em 5 passos</h2>
+<p class="sub">Você escolhe e aprova. O Claude constrói.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Escolha o filme ou o estilo</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Escolhe um filme ou um estilo e troca os colchetes: marca, lugar, duração.</p></div>
+<p class="porque"><span>Por quê</span>A receita já diz forma, material, luz, câmera e movimento.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Defina os personagens</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Responde às 6 decisões de cada personagem.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Mostra cada um de frente, de lado e em ação.</p></div>
+<p class="porque"><span>Por quê</span>Deixando em aberto, ele inventa um boneco genérico.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Cole o pedido e aprove o quadro de teste</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Cola o pedido e aprova o quadro parado e a lista de tomadas (cada trecho do filme, com o seu ângulo).</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Mostra os dois antes de construir e espera o seu OK.</p></div>
+<p class="porque"><span>Por quê</span>Errar num quadro parado custa minutos. Errar no filme animado custa horas de render.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>O Claude constrói e mostra prévias</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Escreve o código de uma parte do filme por vez.</p></div>
+<div class="quem"><span class="tag vigia">O programa</span><p>O Blender gera uma prévia pequena, sem som, de cada parte.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Aprova parte por parte.</p></div>
+<p class="porque"><span>Por quê</span>A prévia pequena sai rápido. A qualidade alta fica só para o final.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Som, render final e logo</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Põe música, efeitos (no Filme 3, narração) e pede a sua logo.</p></div>
+<div class="quem"><span class="tag vigia">O programa</span><p>Renderiza em 1920 × 1080, terminando na sua logo, uma frase e o seu site.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Confere o tempo e o resultado.</p></div>
+<p class="porque"><span>Por quê</span>A logo vem de você, não é desenhada.</p>
+</article>
+</div>
+</div></section>
+<!-- ========== OS 3 FILMES ========== -->
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Os 3 filmes</p>
+<h2>Três filmes prontos para você preencher</h2>
+<p class="sub">Cada filme é um pedido em português com colchetes para trocar. As imagens são ilustrações, não renders dos filmes.</p>
+<div class="jeitos-l filmes">
+<article class="jeito-l">
+<figure class="film" data-film=""><img alt="Máquina de garra de fliperama cheia de cápsulas numa lavanderia vazia à noite" height="941" loading="lazy" src="assets/filme-01-garra.jpg" width="1672"/><figcaption>Ilustração</figcaption></figure>
+<div class="jl-txt">
+<p class="num">Filme 1</p>
+<h3>A Garra</h3>
+<p class="bom">O primeiro filme: você dá a marca e o tema, o Claude decide quase tudo.</p>
+<p>Uma máquina de garra cheia de cápsulas, num lugar inesperado. A garra erra, erra, e na última tentativa pega a cápsula certa, que mostra o resultado da sua marca. Antes, o Claude lê o seu site e propõe 3 conceitos. Sem narração.</p>
+<p class="analogia"><b>Como no dia a dia:</b> todo mundo para diante da máquina de garra esperando a última tentativa. Erra, erra, acerta: a história se conta sem fala.</p>
+<p class="preenche">Você preenche</p>
+<ul class="chips"><li>duração</li><li>marca e site</li><li>o lugar</li><li>o que a marca entrega</li><li>o resultado</li></ul><details class="pedido-filme"><summary>Ver o pedido completo do filme</summary><div class="pedido"><div class="pedido-barra"><p>Troque os colchetes e cole no Claude Code.</p><button class="btn" data-copiar="pedidoFilme1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar</span></button></div><pre id="pedidoFilme1">Faça um comercial 3D animado de [DURAÇÃO, ex.: 60 segundos] para [SUA MARCA E SITE] no Blender,
+com música e efeitos sonoros, sem narração.
+
+A ideia: uma máquina de garra de fliperama, num lugar inesperado ([LUGAR, ex.: uma lavanderia vazia à noite]),
+está cheia de cápsulas. Cada cápsula guarda [O QUE A MARCA ENTREGA, ex.: uma ferramenta que poupa trabalho].
+A garra erra, erra, e na última tentativa pega a cápsula certa; ela se abre e mostra [O RESULTADO, ex.: a tela
+"seu plano está pronto"].
+
+Antes de começar:
+- Leia o meu site e escolha 3 a 5 coisas reais que a marca faz para pôr nas cápsulas.
+- Me mostre 3 conceitos curtos e espere eu escolher.
+
+Trabalhe nesta ordem e espere meu OK em cada passo:
+1. Um quadro de teste da máquina e do lugar.
+2. A lista de tomadas (início, tentativa, acerto, revelação, logo).
+3. Construa uma parte por vez e me mande uma prévia pequena e muda de cada uma.
+4. Música e efeitos (garra, moedas, cápsula abrindo).
+5. Render final em 1920 x 1080, terminando na minha logo, uma frase e o meu site.
+
+Regras: construa tudo você mesmo no Blender, sem baixar modelos, imagens ou texturas.
+Peça o arquivo da minha logo em vez de desenhar. Pergunte antes de instalar, baixar ou gastar qualquer coisa.</pre></div></details>
+</div>
+</article>
+<article class="jeito-l">
+<figure class="film" data-film=""><img alt="Robozinhos de brinquedo saindo da tela de um monitor sobre a mesa de um escritório em casa" height="941" loading="lazy" src="assets/filme-02-equipe.jpg" width="1672"/><figcaption>Ilustração</figcaption></figure>
+<div class="jl-txt">
+<p class="num">Filme 2</p>
+<h3>A Equipe da Madrugada</h3>
+<p class="bom">Personagens fofos com uma tarefa cada: o estilo que mais prende num comercial curto.</p>
+<p>Robozinhos saem da tela do computador e terminam um trabalho inteiro antes do amanhecer. Cada robô nasce da ferramenta que usa: o do texto é uma máquina de escrever, o do vídeo é uma câmera antiga. Primeiro, 3 robôs num quadro de teste.</p>
+<p class="analogia"><b>Como no dia a dia:</b> uma equipe de uniforme e crachá: você olha e sabe quem faz o quê, sem legenda.</p>
+<p class="preenche">Você preenche</p>
+<ul class="chips"><li>duração</li><li>marca e site</li><li>o trabalho</li><li>a equipe e as tarefas</li><li>o lugar</li></ul><details class="pedido-filme"><summary>Ver o pedido completo do filme</summary><div class="pedido"><div class="pedido-barra"><p>Troque os colchetes e cole no Claude Code.</p><button class="btn" data-copiar="pedidoFilme2" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar</span></button></div><pre id="pedidoFilme2">Faça um comercial 3D animado de [DURAÇÃO, ex.: 75 segundos] para [SUA MARCA E SITE] no Blender,
+com música e efeitos sonoros, sem narração.
+
+A ideia: uma equipe de robozinhos fofos sai da tela de um computador e termina um trabalho inteiro antes
+do amanhecer. Cada robô tem UMA tarefa e é desenhado em volta da ferramenta que usa.
+- O trabalho que eles terminam: [O TRABALHO, ex.: lançar uma marca de café até sexta]
+- A equipe e as tarefas: [A EQUIPE, ex.: oito robôs: texto, design, vídeo, e-mail, redes, busca, anúncios, números]
+- Onde acontece: [O LUGAR, ex.: um escritório em casa de madrugada]
+
+Trabalhe nesta ordem e espere meu OK em cada passo:
+1. Um quadro de teste com três robôs; depois o elenco completo, com um nome para cada.
+2. A lista de tomadas em quatro partes: o problema, a equipe chega, cada robô faz a sua parte, o trabalho pronto.
+3. Construa uma parte por vez e me mande uma prévia pequena e muda de cada uma.
+4. Música e efeitos. Cada robô tem o seu próprio som.
+5. Render final em 1920 x 1080, terminando na minha logo, uma frase e o meu site.
+
+Regras: construa tudo você mesmo no Blender, sem baixar modelos. Use vários lugares da sala, com a câmera
+na altura dos robôs. Mostre cada tarefa ao pé da letra, com um "feito" visível no fim. Não repita a mesma
+encenação para todos os robôs. Peça o arquivo da minha logo em vez de desenhar.
+Pergunte antes de instalar, baixar ou gastar qualquer coisa.</pre></div></details>
+</div>
+</article>
+<article class="jeito-l">
+<figure class="film" data-film=""><img alt="Locomotiva a vapor antiga vindo pelos trilhos ao amanhecer, com cara de filmagem real" height="941" loading="lazy" src="assets/filme-03-salto.jpg" width="1672"/><figcaption>Ilustração</figcaption></figure>
+<div class="jl-txt">
+<p class="num">Filme 3</p>
+<h3>O Salto</h3>
+<p class="bom">O mais cinematográfico: narrado, com cara de filmagem real.</p>
+<p>Você traz a história, uma era por tomada (do trem à inteligência ao seu lado), e a frase final. O Claude escreve a narração e, antes de construir, monta um rascunho com clipes gratuitos e voz-guia, só para você aprovar.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o diretor que rascunha o filme antes de filmar, para não gastar horas numa tomada que vai ser cortada.</p>
+<p class="preenche">Você preenche</p>
+<ul class="chips"><li>duração</li><li>marca e site</li><li>a história</li><li>as eras</li><li>a última era</li><li>a frase final</li></ul><details class="pedido-filme"><summary>Ver o pedido completo do filme</summary><div class="pedido"><div class="pedido-barra"><p>Troque os colchetes e cole no Claude Code.</p><button class="btn" data-copiar="pedidoFilme3" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar</span></button></div><pre id="pedidoFilme3">Faça um filme narrado de [DURAÇÃO, ex.: 60 segundos] para [SUA MARCA E SITE] no Blender.
+Ele deve parecer filmagem real, não um render 3D.
+
+A história: [O ARCO, ex.: cada grande invenção mudou o que a gente consegue fazer, e cada uma chegou mais rápido
+que a anterior]. Uma era por tomada:
+- As eras: [AS ERAS, ex.: o trem, a lâmpada, a fábrica, o computador, a internet, o celular]
+- O que acontece agora: [A ÚLTIMA ERA, ex.: a inteligência trabalhando ao seu lado]
+- A frase final: [FRASE FINAL, ex.: O salto da nossa vida. Não fique olhando ele passar.]
+
+Trabalhe nesta ordem e espere meu OK em cada passo:
+1. Escreva a narração primeiro, em palavras simples, e me mostre.
+2. Antes de construir, faça um storyboard em vídeo: o filme inteiro cortado com clipes de banco gratuito,
+   com uma voz-guia e música, para eu aprovar cada tomada. O storyboard é só para mim.
+3. Construa as tomadas aprovadas no Blender, uma por vez, na ordem do filme, com uma prévia pequena de cada.
+4. Grave a voz, depois a música e os efeitos.
+5. Render final em 1920 x 1080, terminando na minha logo, uma frase e o meu site.
+
+Regras: cada imagem mostra ao pé da letra o que a sua frase diz. Use materiais escaneados e céus fotografados
+gratuitos, câmera baixa e perto, e todo movimento de câmera como o de um operador ou de um drone de verdade.
+Sem pessoas e sem mãos. Mude o tipo de tomada e de movimento de era para era. Peça a minha logo em vez de
+desenhar. Pergunte antes de instalar, baixar ou gastar qualquer coisa.</pre></div></details>
+<p class="origem">É o único que usa material gratuito de fora (texturas e céus fotografados); o Claude pergunta antes de baixar.</p>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>A Garra</th><th>A Equipe da Madrugada</th><th>O Salto</th></tr></thead>
+<tbody>
+<tr><th>Duração sugerida</th><td>60 segundos</td><td>75 segundos</td><td>60 segundos</td></tr>
+<tr><th>Narração</th><td>não: música e efeitos</td><td>não: cada robô tem o seu som</td><td>sim, com a sua voz</td></tr>
+<tr><th>Quem decide</th><td>o Claude decide quase tudo</td><td>você dá o trabalho e a equipe</td><td>você traz a história e as eras</td></tr>
+<tr><th>Quanto trabalho</th><td>algumas horas do Claude, quase sem revisão</td><td>mais que o Filme 1: elenco maior</td><td>o mais longo dos três</td></tr>
+</tbody>
+</table>
+</div>
+<p class="nota">Durações e tempos sugeridos nos pedidos, não medidos aqui.</p>
+</div></section>
+<!-- ========== ATLAS DE ESTILOS ========== -->
+<section id="estilos"><div class="wrap">
+<p class="kicker">As 7 famílias</p>
+<h2>14 estilos 3D, cada um com a sua receita</h2>
+<p class="sub">Escolha pelo que você quer explicar. Nenhum estilo baixa modelo ou textura: tudo nasce de formas simples. As imagens são ilustrações.</p>
+<div aria-label="Filtrar por família" class="filtros" role="group">
+<button aria-pressed="true" data-desc="Os 14 estilos, em ordem de família." data-fam="todas" type="button">Todos</button>
+<button aria-pressed="false" data-desc="Família 1: pega uma ideia abstrata e transforma em coisa que dá para tocar." data-fam="1" type="button">1 · Ideia vira objeto</button>
+<button aria-pressed="false" data-desc="Família 2: o processo vira mecanismo, o que entra, o que gira, o que sai." data-fam="2" type="button">2 · Máquinas</button>
+<button aria-pressed="false" data-desc="Família 3: o material é o estilo; o olho reconhece a massinha, o vidro, a madeira." data-fam="3" type="button">3 · Materiais</button>
+<button aria-pressed="false" data-desc="Família 4: o objeto é o herói, aparelho, embalagem, interface." data-fam="4" type="button">4 · Produtos</button>
+<button aria-pressed="false" data-desc="Família 5: o desenho técnico ganha volume." data-fam="5" type="button">5 · Diagramas</button>
+<button aria-pressed="false" data-desc="Família 6: o assunto é um lugar para passear." data-fam="6" type="button">6 · Lugares</button>
+<button aria-pressed="false" data-desc="Família 7: não é a cena, é o acabamento; qualquer cena passa por eles." data-fam="7" type="button">7 · Filtros</button>
+</div>
+<p aria-live="polite" class="fam-desc" id="famDesc">Os 14 estilos, em ordem de família.</p>
+<div class="atlas" id="atlas">
+<article class="est" data-fam="1"><figure><img alt="Café da manhã feito de cartões de papel num livro pop-up aberto" height="941" loading="lazy" src="assets/estilo-02-popup.jpg" width="1672"/><figcaption><b>Pop-up de papel</b><span>Família 1</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>história, receita, passo a passo.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>livro aberto, cartões recortados em pé, em camadas.</dd><dt>Material</dt><dd>papel fosco, 3–4 cores chapadas.</dd><dt>Luz</dt><dd>abajur quente; a sombra entre camadas dá a profundidade.</dd><dt>Câmera</dt><dd>de cima a 45°, entrando devagar.</dd><dt>Movimento</dt><dd>peças se levantam com mola.</dd></dl></details></div></article>
+<article class="est" data-fam="1"><figure><img alt="Letreiro de néon de um prisma separando a luz em arco-íris numa parede de tijolo" height="941" loading="lazy" src="assets/estilo-07-neon.jpg" width="1672"/><figcaption><b>Néon na parede</b><span>Família 1</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>abertura, frase de impacto, conceito em uma palavra.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>tubos de vidro formando ícones e frases.</dd><dt>Material</dt><dd>brilho colorido; tijolo escuro, chão molhado.</dd><dt>Luz</dt><dd>só os próprios tubos.</dd><dt>Câmera</dt><dd>frontal, deslizando de lado.</dd><dt>Movimento</dt><dd>acende por partes, piscando.</dd></dl></details></div></article>
+<article class="est" data-fam="2"><figure><img alt="Pista de bolinhas de vidro em trilhos de madeira, como comercial de produto" height="941" loading="lazy" src="assets/estilo-09-marble.jpg" width="1672"/><figcaption><b>Pista de bolinhas</b><span>Família 2</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>fluxo, funil, "como funciona por dentro".</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>trilhos e portinholas; cada bolinha é um pedido.</dd><dt>Material</dt><dd>madeira envernizada, latão, vidro.</dd><dt>Luz</dt><dd>de comercial: recorte forte atrás.</dd><dt>Câmera</dt><dd>acompanha a bolinha.</dd><dt>Movimento</dt><dd>física de verdade.</dd></dl></details></div></article>
+<article class="est" data-fam="3"><figure><img alt="Pilhas de moedas de massinha crescendo numa mesa, como stop-motion" height="941" loading="lazy" src="assets/estilo-03-massinha.jpg" width="1672"/><figcaption><b>Massinha</b><span>Família 3</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>dinheiro, crescimento, assunto que assusta.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>gordinho, um pouco torto.</dd><dt>Material</dt><dd>massinha com marcas de dedo.</dd><dt>Luz</dt><dd>uma luz suave e um rebatedor.</dd><dt>Câmera</dt><dd>fixa, como em stop-motion.</dd><dt>Movimento</dt><dd>12 quadros por segundo.</dd></dl></details></div></article>
+<article class="est" data-fam="3"><figure><img alt="Frascos de vidro com líquidos vermelho e dourado numa mesa de pedra escura" height="941" loading="lazy" src="assets/estilo-12-vidro.jpg" width="1672"/><figcaption><b>Vidro e luz</b><span>Família 3</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>proporção, mistura, receita ("quanto de cada").</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>frascos e tubos com líquidos.</dd><dt>Material</dt><dd>vidro que desvia a luz; pedra escura.</dd><dt>Luz</dt><dd>fundo que brilha atrás do vidro.</dd></dl></details></div></article>
+<article class="est" data-fam="3"><figure><img alt="Horta feita de cubinhos sobre uma base escura" height="941" loading="lazy" src="assets/estilo-14-voxel.jpg" width="1672"/><figcaption><b>Voxel</b><span>Família 3</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>construção aos poucos, jogo, crescimento.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>cubinhos, cada um num tom um pouco diferente.</dd></dl></details></div></article>
+<article class="est" data-fam="4"><figure><img alt="Caneta com todas as peças separadas no ar, numeradas, sobre fundo claro" height="941" loading="lazy" src="assets/estilo-08-explodida.jpg" width="1672"/><figcaption><b>Vista explodida</b><span>Família 4</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>"o que tem dentro", recursos de um produto.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>o produto se abre; cada peça para no ar.</dd><dt>Material</dt><dd>o real; fundo claro sem emenda.</dd><dt>Extra</dt><dd>círculo numerado e linha até o nome.</dd></dl></details></div></article>
+<article class="est" data-fam="5"><figure><img alt="Mesa de trabalho desenhada em linhas brancas sobre papel azul de planta" height="941" loading="lazy" src="assets/estilo-05-blueprint.jpg" width="1672"/><figcaption><b>Planta azul</b><span>Família 5</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>postura, medidas, projeto, "do jeito certo".</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>linhas brancas, tracejado, grade e carimbo.</dd><dt>Material</dt><dd>papel azul com vincos.</dd><dt>Movimento</dt><dd>as linhas se desenham e viram volume.</dd></dl></details></div></article>
+<article class="est" data-fam="5"><figure><img alt="Maquete branca de casa com um sol laranja jogando raios no telhado" height="941" loading="lazy" src="assets/estilo-13-maquete.jpg" width="1672"/><figcaption><b>Maquete branca</b><span>Família 5</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>energia, arquitetura, o caminho de alguma coisa.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>papel cartão e espuma brancos.</dd><dt>Cor</dt><dd>uma só, para o que você explica.</dd></dl></details></div></article>
+<article class="est" data-fam="6"><figure><img alt="Bairro em miniatura sobre um bloco de terra flutuante, com uma van na estrada" height="941" loading="lazy" src="assets/estilo-04-diorama.jpg" width="1672"/><figcaption><b>Diorama minúsculo</b><span>Família 6</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>jornada do cliente, entrega, etapas num mapa.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>um mundo sobre um bloco flutuante.</dd><dt>Material</dt><dd>tinta fosca, poucas cores.</dd><dt>Câmera</dt><dd>de cima, foco raso, seguindo um veículo.</dd></dl></details></div></article>
+<article class="est" data-fam="6"><figure><img alt="Teatro de brinquedo com cortina de veludo e um avião de papelão sobre dunas" height="941" loading="lazy" src="assets/estilo-06-palco.jpg" width="1672"/><figcaption><b>Palco de papel</b><span>Família 6</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>história de época, biografia, "era uma vez".</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>teatro de brinquedo com recortes em camadas.</dd><dt>Luz</dt><dd>um holofote; o resto escuro.</dd><dt>Extra</dt><dd>um cavalete segura a legenda.</dd></dl></details></div></article>
+<article class="est" data-fam="6"><figure><img alt="Placa de circuito vista como cidade à noite, com trilhas douradas como ruas" height="941" loading="lazy" src="assets/estilo-11-circuito.jpg" width="1672"/><figcaption><b>Cidade de circuito</b><span>Família 6</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>como a informação viaja, processador, rede.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>chips são prédios, trilhas são ruas.</dd><dt>Movimento</dt><dd>pulsos de luz nas trilhas; câmera de drone baixa.</dd></dl></details></div></article>
+<article class="est" data-fam="7"><figure><img alt="Montanha, lago e pinheiros de facetas planas, cada triângulo de um tom" height="941" loading="lazy" src="assets/estilo-01-lowpoly.jpg" width="1672"/><figcaption><b>Low-poly</b><span>Família 7</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>natureza, ciclos, geografia.</p>
+<details><summary>Ver a receita</summary><dl><dt>Forma</dt><dd>facetas planas, cada triângulo de um tom.</dd><dt>Paleta</dt><dd>areia, coral, verde-água.</dd></dl></details></div></article>
+<article class="est" data-fam="7"><figure><img alt="Moinho de vento num campo de trigo ao pôr do sol, em pinceladas grossas" height="941" loading="lazy" src="assets/estilo-10-pintura.jpg" width="1672"/><figcaption><b>Pintura a óleo</b><span>Família 7</span></figcaption></figure>
+<div class="corpo"><p class="bom"><span>Bom para</span>história, paisagem, tom poético.</p>
+<details><summary>Ver a receita</summary><dl><dt>Como</dt><dd>a cena 3D passa por um filtro de pinceladas grossas.</dd></dl></details></div></article>
+</div>
+<p class="nota">São 14 estilos com imagem; o atlas do kit traz mais dois só com a receita escrita: a linha de produção e a tela no objeto (a do Filme 1).</p>
+</div></section>
+<!-- ========== PERSONAGENS ========== -->
+<section id="personagens"><div class="wrap">
+<p class="kicker">As 6 decisões</p>
+<h2>Um personagem que prende o olho nasce de 6 decisões</h2>
+<p class="sub">Diga as 6 no pedido e o Claude acerta na primeira. Exemplo: o robozinho da Equipe da Madrugada.</p>
+<div class="decisoes">
+<article class="dec"><header><span class="n">1</span><h3>Forma</h3></header><p class="perg">De que objeto ele nasce?</p><p class="ex"><span>Ex.</span>corpo de máquina de escrever</p></article>
+<article class="dec"><header><span class="n">2</span><h3>Proporção</h3></header><p class="perg">Cabeça grande ou pequena?</p><p class="ex"><span>Ex.</span>cabeça com 60% do corpo (fofo)</p></article>
+<article class="dec"><header><span class="n">3</span><h3>Olhos</h3></header><p class="perg">Como ele olha?</p><p class="ex"><span>Ex.</span>dois ovais de luz numa tela escura</p></article>
+<article class="dec"><header><span class="n">4</span><h3>Material</h3></header><p class="perg">Do que é feito?</p><p class="ex"><span>Ex.</span>vinil creme, de brilho médio</p></article>
+<article class="dec"><header><span class="n">5</span><h3>Cor</h3></header><p class="perg">Qual a cor dele, e só dele?</p><p class="ex"><span>Ex.</span>uma cor forte por personagem</p></article>
+<article class="dec"><header><span class="n">6</span><h3>Jeito de mexer</h3></header><p class="perg">Como ele anda e reage?</p><p class="ex"><span>Ex.</span>rodinhas, antena que balança, pisca</p></article>
+</div>
+<p class="analogia"><b>Regra de ouro: forma = função.</b> Se o personagem escreve, ele é uma máquina de escrever; se filma, tem uma câmera na cabeça.</p>
+<p class="kicker-s" style="margin-top:48px">As 5 receitas</p>
+<div class="receitas">
+<article class="rec"><figure><img alt="Quatro robozinhos de brinquedo sobre uma mesa de madeira, cada um de uma cor" height="941" loading="lazy" src="assets/personagem-01-robos.jpg" width="1672"/></figure>
+<h3>Robozinho de brinquedo</h3><p>Caixa arredondada, rodinhas, olhos de luz numa tela escura, antena que balança atrasada. É o da prova.</p></article>
+<article class="rec"><figure><img alt="Capivara de massinha em três poses" height="941" loading="lazy" src="assets/personagem-02-massinha.jpg" width="1672"/></figure>
+<h3>Bichinho de massinha</h3><p>Gota sem pescoço, olhos de botão, marcas de dedo. Achata quando pousa.</p></article>
+<article class="rec"><figure><img alt="Raposa exploradora low-poly com cachecol coral em três poses" height="941" loading="lazy" src="assets/personagem-03-lowpoly.jpg" width="1672"/></figure>
+<h3>Personagem low-poly</h3><p>Poucas faces, orelhas e cauda exageradas, um acessório de cor forte.</p></article>
+<article class="rec"><figure><img alt="Carteiro de papel recortado em camadas, com bicicleta" height="941" loading="lazy" src="assets/personagem-04-papel.jpg" width="1672"/></figure>
+<h3>Papel recortado</h3><p>Peças planas em camadas, presas por colchetes. Gira nas juntas sem deformar.</p></article>
+<article class="rec"><figure><img alt="Lâmpada simpática com braços finos e olhos grandes sobre uma mesa" height="941" loading="lazy" src="assets/personagem-05-mascote.jpg" width="1672"/></figure>
+<h3>Mascote de animação</h3><p>Objeto do dia a dia com olhos grandes e braços finos. Agacha antes de pular.</p></article>
+</div>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Pedido de personagem: troque os colchetes e cole no Claude Code.</p>
+<button class="btn" data-copiar="pedidoPersonagem" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar</span></button>
+</div>
+<pre id="pedidoPersonagem">Crie um personagem 3D no Blender, só com código, sem baixar modelos:
+- Ele nasce de: [OBJETO/FUNÇÃO]
+- Proporção: [ex.: cabeça grande, corpo curto]
+- Olhos: [ex.: dois ovais de luz numa tela escura]
+- Material: [ex.: vinil fosco creme]
+- Cor só dele: [COR]
+- Jeito de mexer: [ex.: rodinhas, antena que balança atrasada, pisca de vez em quando]
+Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. Espere meu OK antes de animar.</pre>
+</div>
+<p class="nota">Para uma equipe, peça 3 personagens primeiro. Nunca dois com a mesma cor nem a mesma silhueta.</p>
+</div></section>
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>As três dúvidas que travam a decisão</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Preciso saber Blender?</h3>
+<p class="sub">Não. O Claude opera o Blender por você, de dois jeitos.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Com a janela aberta</h3>
+<p>O Claude usa o MCP do Blender, a "tomada" que liga o Claude a um programa, e você vê a cena sendo montada. Antes de instalar, ele mostra o quê.</p>
+</div>
+<div class="bloco">
+<h3>Sem janela</h3>
+<p>O Claude escreve a cena em código e o Blender roda sem tela. Tudo fica em arquivo, fácil de repetir e corrigir.</p>
+<p class="medido">Foi o jeito usado na prova deste kit.</p>
+</div>
+</div>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Quanto tempo leva?</h3>
+<p class="sub">O grosso é o render (o computador gerar cada quadro em qualidade alta), não a conversa.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que foi medido</h3>
+<p class="medido">4 segundos de robozinho em 1280 × 720: 740 s de render, só no processador (20 núcleos), sem placa de vídeo. Num notebook comum pode levar bem mais.</p>
+<p class="mut">Um filme de 60 a 75 segundos com cenário completo leva horas: estimativa, não medido aqui. Com placa de vídeo compatível, deve cair muito.</p>
+</div>
+<div class="bloco">
+<h3>Para não perder tempo</h3>
+<ul class="lista sim">
+<li><div><strong>Prévias pequenas</strong><span>e só o final em 1920 × 1080.</span></div></li>
+<li><div><strong>Um filme por vez.</strong><span>Esquentou? Menos qualidade nas prévias.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>E se ficar feio?</h3>
+<p class="sub">Você vê e aprova antes de o Claude gastar horas de render.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Antes de animar</h3>
+<p>Nada é construído sem o seu OK no quadro de teste e na lista de tomadas. Peça os quadros parados de todas: é barato e mostra o erro cedo.</p>
+</div>
+<div class="bloco">
+<h3>No elenco</h3>
+<p>Três personagens primeiro. Se ficam bons juntos, o resto segue a mesma regra.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> provar o tempero antes de servir.</p>
+</div>
+</div></section>
+<!-- ========== O QUE PRECISA / O QUE NÃO PROMETE ========== -->
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>O Claude Code, com plano pago do Claude.</strong><span>O app do Claude no computador (aba Code). O chat do site não serve: ele precisa mexer em arquivos.</span></div></li>
+<li><div><strong>O Blender, grátis e de código aberto.</strong><span>Baixe em blender.org.</span></div></li>
+<li><div><strong>Uma pasta de trabalho</strong><span>e o modelo mais forte que você tiver, com esforço alto.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Os 3 filmes completos testados.</strong><span>Aqui foi feita só a prova de 4 segundos.</span></div></li>
+<li><div><strong>O jeito com a janela aberta (MCP) testado.</strong><span>A prova usou o jeito sem janela.</span></div></li>
+<li><div><strong>Render na placa de vídeo.</strong><span>Nesta máquina o Blender não renderizou nela.</span></div></li>
+<li><div><strong>Imagens do guia como renders do kit.</strong><span>São ilustrações dos estilos e dos filmes.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+<!-- ========== COMEÇAR ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido no Claude Code</h2>
+<ol class="tres">
+<li><p>Instale o <a href="https://www.blender.org" rel="noopener" target="_blank">Blender</a> e abra o <a href="https://claude.com/product/claude-code" rel="noopener" target="_blank">Claude Code</a> numa pasta nova (no app do Claude: aba Code, depois escolha a pasta). É a IA que mexe em arquivos no seu computador, sempre pedindo licença.</p></li>
+<li><p>Cole o pedido. O Claude lê o kit, confere o Blender e pergunta o filme ou estilo e a sua marca ou assunto.</p></li>
+<li><p>Aprove o quadro de teste. Só depois ele anima; diga sim só ao que fizer sentido.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" data-copiar="pedidoTxt" id="copiar" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="lb">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só ver, sem instalar?</h3><p class="mut">A prova: o robozinho de 4 segundos que o Claude fez no Blender só com código.</p>
+<video aria-label="Robozinho de brinquedo animado, feito só com código no Blender" class="prova-video" controls="" height="720" loop="" muted="" playsinline="" preload="metadata" width="1280"><source src="assets/robo-prova.mp4" type="video/mp4"/></video></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">O Blender é grátis em <a href="https://www.blender.org/download/" rel="noopener" target="_blank">blender.org</a>. O kit é uma pasta com pedidos e receitas. <a href="https://github.com/inematds/filme-blender-claude/archive/refs/heads/main.zip">Baixe o ZIP do kit</a> ou veja o <a href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank">repositório</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">O que instalar, os arquivos do kit e o teste rápido estão na <a href="https://github.com/inematds/filme-blender-claude#instalação-técnica" rel="noopener" target="_blank">instalação técnica do README</a>.</p></div>
+</div>
+</div></div></section>
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Prefere assistir? O vídeo vem aí</h2>
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+<div class="bloco em-prod">
+<span aria-hidden="true" class="play"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span>
+<div><h3>Vídeo em produção</h3><p class="mut">O vídeo explicativo do filme por receita entra aqui quando for publicado.</p></div>
+</div>
+</div></section>
+<!-- ========== PROVA ========== -->
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Medido neste kit: a prova do robozinho</h2>
+<div class="numeros n5">
+<div class="numero"><b>740 s</b><span>de render num processador de 20 núcleos, sem placa de vídeo. Num notebook comum, conte com mais tempo.</span></div>
+<div class="numero"><b>96</b><span>quadros: 4 segundos de filme.</span></div>
+<div class="numero"><b>1280×720</b><span>de resolução.</span></div>
+<div class="numero"><b>48</b><span>amostras por ponto: mais amostras, imagem mais limpa e render mais lento.</span></div>
+<div class="numero"><b>4.0.2</b><span>versão do Blender, rodando só no processador (20 núcleos).</span></div>
+</div>
+<p class="sub">Fonte: prova/medida.json, 28/11/2026.</p>
+</div></section>
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Dúvidas rápidas</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Não. Quem escreve o código é o Claude. Você troca os colchetes do pedido e aprova cada etapa.</p></details>
+<details><summary>Custa alguma coisa?</summary><p>O kit e o Blender são grátis. O Claude Code precisa de um plano pago do Claude.</p></details>
+<details><summary>Funciona no Mac e no Windows?</summary><p>O Blender tem versão para Windows, Mac e Linux. A prova deste kit foi feita só em Linux; Mac e Windows não foram testados aqui.</p></details>
+<details><summary>Posso fazer em vertical?</summary><p>Sim. No último passo, peça 1080 × 1920 em vez de 1920 × 1080.</p></details>
+<details><summary>Posso usar a minha voz?</summary><p>Sim, no Filme 3: use a voz que você já tem (gravação sua, voz sintética no seu computador ou um serviço que você assina) e diga no pedido qual. Os outros dois não têm narração.</p></details>
+</div>
+</div></div></section>
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+<h2>Qual estilo você quer ver virar filme primeiro?</h2>
+<p>Venha contar e ver outros kits grátis no <a href="https://inema.club" rel="noopener" target="_blank">inema.club</a>, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Rodapé">
+<span>Filme por receita · kit do INEMA</span>
+<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a href="https://github.com/inematds/filme-blender-claude" rel="noopener" target="_blank">GitHub</a>
+</nav>
+<button class="tema" data-tema="" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+(function(){
+  /* tema: botão no topo e no rodapé */
+  var K='filme-blender-claude-theme', b=document.body, t=document.getElementById('tema'),
+      bts=[].slice.call(document.querySelectorAll('[data-tema]'));
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  bts.forEach(function(x){ x.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  }); });
+
+  /* copiar: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var av=document.getElementById('aviso');
+  [].slice.call(document.querySelectorAll('[data-copiar]')).forEach(function(bt){
+    var lb=bt.querySelector('.lb'), tx=document.getElementById(bt.getAttribute('data-copiar')), orig=lb.textContent, timer;
+    function ok(){ lb.textContent='Copiado'; av.textContent='Texto copiado.'; clearTimeout(timer);
+      timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+    function falhou(){ lb.textContent='Selecione e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    function direto(){
+      var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+      a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+      var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(a); return feito;
+    }
+    bt.addEventListener('click',function(){
+      if(direto()){ ok(); return; }
+      var resolvido=false;
+      function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+        setTimeout(fim(falhou),1500);
+      }else{ falhou(); }
+    });
+  });
+
+  /* filtro do atlas por família */
+  var fbs=[].slice.call(document.querySelectorAll('.filtros button')),
+      ests=[].slice.call(document.querySelectorAll('#atlas .est')), fd=document.getElementById('famDesc');
+  fbs.forEach(function(fb){ fb.addEventListener('click',function(){
+    var f=fb.getAttribute('data-fam');
+    fbs.forEach(function(x){ x.setAttribute('aria-pressed', x===fb ? 'true' : 'false'); });
+    ests.forEach(function(e){ e.hidden = !(f==='todas' || e.getAttribute('data-fam')===f); });
+    fd.textContent=fb.getAttribute('data-desc');
+  }); });
+})();
+</script>
+<script>
+/* Câmera lenta nas imagens dos 3 filmes: um único loop rAF, pausado fora da tela; movimento reduzido = imagem parada. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduz) return;
+  var fs=[].slice.call(document.querySelectorAll('[data-film]')).map(function(el,i){
+    return {img:el.querySelector('img'),el:el,t:i*7000,vis:false,fase:i*1.7};
+  });
+  var rodando=false,ult=0;
+  function desenha(f){
+    var s=f.t/1000, k=s*2*Math.PI/18;          /* um ciclo a cada 18 s */
+    var esc=1.08+0.035*Math.sin(k+f.fase);
+    var x=2.2*Math.sin(k*0.5+f.fase), y=1.2*Math.cos(k*0.7+f.fase);
+    f.img.style.transform='scale('+esc.toFixed(4)+') translate('+x.toFixed(3)+'%,'+y.toFixed(3)+'%)';
+  }
+  function kick(){ if(!rodando&&fs.some(function(f){return f.vis})){ rodando=true; ult=performance.now(); requestAnimationFrame(loop); } }
+  function loop(now){ var dt=Math.min(64,now-ult); ult=now; var algum=false;
+    fs.forEach(function(f){ if(!f.vis) return; algum=true; f.t+=dt; desenha(f); });
+    if(algum) requestAnimationFrame(loop); else rodando=false; }
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ fs.forEach(function(f){ if(f.el===e.target) f.vis=e.isIntersecting; }); }); kick();
+  },{threshold:.1}) : null;
+  fs.forEach(function(f){ desenha(f); if(io) io.observe(f.el); else f.vis=true; });
+  kick();
+})();
+</script>
+<script>
+(function(){var a=document.getElementById('topoCopiar'),t=document.getElementById('pedidoTxt');
+if(a&&t&&navigator.clipboard){a.addEventListener('click',function(){navigator.clipboard.writeText(t.innerText).then(function(){var b=document.getElementById('copiar');if(b){var l=b.querySelector('.lb');if(l){l.textContent='Copiado ✓';setTimeout(function(){l.textContent='Copiar'},2500)}}}).catch(function(){})})}})();
+</script>
+</body>
+</html>
