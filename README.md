@@ -21,6 +21,35 @@ Você decide e aprova; quem opera o Blender é o Claude. Guia completo: https://
 Leia o repositório https://github.com/inematds/filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.
 ```
 
+## Quanto custa
+
+O guia, o kit e o Blender são grátis. Você precisa de um plano pago do Claude para usar o Claude Code: confira o preço no site oficial. O kit não chama serviço que cobre por uso. No Filme 3, a voz só custa se você escolher um serviço pago.
+
+- **🧠 IA:** O Claude lê o kit, propõe ideias, escreve o código das cenas e corrige o que você pedir. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O Blender gera os quadros no seu computador, sem gastar IA. O ffmpeg junta tudo em vídeo. O custo aqui é tempo: um filme completo leva horas.
+- **🔌 Serviço externo:** Nenhum obrigatório. No Filme 3, você pode usar um serviço de voz que já assina, e ele pode cobrar. Gravar a sua voz é grátis.
+
+## O que vem no kit
+
+Este kit serve para você pedir ao Claude Code um filme 3D da sua marca, canal ou aula, com pedidos prontos para preencher e aprovação sua em cada etapa. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Pedido do filme A Garra](prompts/01-garra.md)**: pede um comercial sem narração em que uma máquina de garra pega a cápsula com o que a sua marca entrega.
+- **[Pedido do filme A Equipe da Madrugada](prompts/02-equipe.md)**: pede um comercial com robozinhos que saem da tela e traz uma tabela com 8 deles: tarefa, forma, cor e objeto.
+- **[Pedido do filme O Salto](prompts/03-salto.md)**: pede um filme narrado, com cara de filmagem real, que começa pelo texto da narração e mostra uma época por tomada.
+- **[Atlas de estilos 3D](ESTILOS.md)**: descreve o visual de cada estilo, em 7 famílias, e traz um pedido para preencher com o seu assunto.
+- **[Guia de personagens](PERSONAGENS.md)**: explica as 6 decisões de um personagem, dá 5 receitas e traz um pedido pronto para criar o seu.
+
+**O que vem junto**
+
+- **[Guia de preparo](PREPARO.md)**: lista o que você precisa ter e explica os dois jeitos de ligar o Claude ao Blender.
+- **[Cenas animadas dos 14 estilos](clipes/estilos)**: mostra no navegador uma cena curta de cada estilo, feita só com código; precisa de um servidor local (página aberta no seu PC).
+- **[Gravador das cenas em vídeo](clipes/render.mjs)**: transforma a cena de um estilo em vídeo MP4 sem som; precisa de Node, Playwright e ffmpeg instalados.
+- **[Robozinho de exemplo](exemplos/robo_prova.py)**: monta no Blender um robô de brinquedo que entra rolando, vira para a câmera e pisca; gera imagens, não o vídeo pronto.
+- **[Prova em vídeo, com o tempo medido](prova)**: mostra o robozinho em 4 segundos de vídeo e registra os 780 segundos que o computador levou para gerar as imagens.
+- **[Lista do que não foi testado](LIMITES.md)**: avisa o que ainda não foi testado, como os 3 filmes completos e o uso da placa de vídeo.
+
 ## O processo, do início ao fim
 
 | # | passo | comando | quem faz |

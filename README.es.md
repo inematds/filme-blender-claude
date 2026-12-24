@@ -21,6 +21,35 @@ Tú decides y apruebas; quien opera Blender es Claude. Guía completa: https://i
 Leia o repositório https://github.com/inematds/filme-blender-claude (o README, os prompts dos 3 filmes, o atlas de estilos e o guia de personagens). Confira se o Blender está instalado neste computador e me diga a versão. Depois me pergunte qual dos 3 filmes (A Garra, A Equipe da Madrugada ou O Salto) ou qual estilo do atlas eu quero, e qual é a minha marca ou o meu assunto. Antes de animar, me mostre um quadro de teste parado e a lista de tomadas, e espere o meu OK. Peça o arquivo da minha logo em vez de desenhar. Não instale nem baixe nada sem o meu sim.
 ```
 
+## Cuánto cuesta
+
+La guía, el kit y Blender son gratis. Necesitas un plan de pago de Claude para usar Claude Code: revisa el precio en el sitio oficial. El kit no llama a ningún servicio que cobre por uso. En la Película 3, la voz solo cuesta si eliges un servicio de pago.
+
+- **🧠 IA:** Claude lee el kit, propone ideas, escribe el código de las escenas y corrige lo que le pidas. Todo eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Blender genera los cuadros en tu computadora, sin gastar IA. ffmpeg junta todo en video. Aquí el costo es tiempo: una película completa tarda horas.
+- **🔌 Servicio externo:** Ninguno obligatorio. En la Película 3, puedes usar un servicio de voz al que ya estés suscrito, y ese servicio puede cobrar. Grabar tu propia voz es gratis.
+
+## Qué incluye el kit
+
+Este kit te ayuda a pedirle a Claude Code una película 3D de tu marca, tu canal o tu clase, con pedidos listos para completar y tu aprobación en cada etapa. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Pedido de la película A Garra (en portugués)](prompts/01-garra.md)**: pide un comercial sin narración en el que una máquina de garra atrapa la cápsula con lo que entrega tu marca.
+- **[Pedido de la película A Equipe da Madrugada (en portugués)](prompts/02-equipe.md)**: pide un comercial con robots pequeños que salen de la pantalla e incluye una tabla con 8 de ellos: tarea, forma, color y objeto.
+- **[Pedido de la película O Salto (en portugués)](prompts/03-salto.md)**: pide una película narrada, con aire de filmación real, que empieza por el texto de la narración y muestra una época por toma.
+- **[Atlas de estilos 3D (en portugués)](ESTILOS.md)**: describe el aspecto de cada estilo, en 7 familias, e incluye un pedido para completar con tu tema.
+- **[Guía de personajes (en portugués)](PERSONAGENS.md)**: explica las 6 decisiones de un personaje, da 5 recetas e incluye un pedido listo para crear el tuyo.
+
+**Lo que viene incluido**
+
+- **[Guía de preparación (en portugués)](PREPARO.md)**: enumera lo que necesitas tener y explica las dos formas de conectar Claude con Blender.
+- **[Escenas animadas de los 14 estilos](clipes/estilos)**: muestra en el navegador una escena corta de cada estilo, hecha solo con código; necesita un servidor local (página abierta en tu PC).
+- **[Grabador de las escenas en video](clipes/render.mjs)**: convierte la escena de un estilo en un video MP4 sin sonido; necesita Node, Playwright y ffmpeg instalados.
+- **[Robot pequeño de ejemplo](exemplos/robo_prova.py)**: arma en Blender un robot de juguete que entra rodando, gira hacia la cámara y parpadea; genera imágenes, no el video terminado.
+- **[Prueba en video, con el tiempo medido](prova)**: muestra el robot pequeño en 4 segundos de video y registra los 780 segundos que tardó la computadora en generar las imágenes.
+- **[Lista de lo que no se probó](LIMITES.md)**: avisa lo que todavía no se ha probado, como las 3 películas completas y el uso de la tarjeta gráfica.
+
 ## El proceso, de principio a fin
 
 | # | paso | comando | quién lo hace |
