@@ -9,7 +9,8 @@
 **Você quer um filme 3D com cara de comercial para a sua marca, o seu canal ou a sua aula, sem pagar produtora.**
 Neste kit gratuito, o Claude Code escreve o código e o Blender transforma em filme. Ele traz:
 
-- **3 filmes prontos**: A Garra, A Equipe da Madrugada e O Salto, em português;
+- **3 pedidos de filme para preencher**: A Garra, A Equipe da Madrugada e O Salto, em português;
+- **[Assista A Garra: 60 segundos, feito no Blender com código escrito pelo Claude](guia/assets/a-garra.mp4)**;
 - **um atlas de 14 estilos 3D** em 7 famílias, cada um com a sua receita e um clipe feito com código;
 - **um guia de personagens**: 6 decisões e 5 receitas.
 
@@ -48,7 +49,7 @@ Este kit serve para você pedir ao Claude Code um filme 3D da sua marca, canal o
 - **[Gravador das cenas em vídeo](clipes/render.mjs)**: transforma a cena de um estilo em vídeo MP4 sem som; precisa de Node, Playwright e ffmpeg instalados.
 - **[Robozinho de exemplo](exemplos/robo_prova.py)**: monta no Blender um robô de brinquedo que entra rolando, vira para a câmera e pisca; gera imagens, não o vídeo pronto.
 - **[Prova em vídeo, com o tempo medido](prova)**: mostra o robozinho em 4 segundos de vídeo e registra os 780 segundos que o computador levou para gerar as imagens.
-- **[Lista do que não foi testado](LIMITES.md)**: avisa o que ainda não foi testado, como os 3 filmes completos e o uso da placa de vídeo.
+- **[Lista do que não foi testado](LIMITES.md)**: avisa o que ainda não foi testado, como os filmes A Equipe da Madrugada e O Salto e o uso da placa de vídeo.
 
 ## O processo, do início ao fim
 
@@ -98,6 +99,8 @@ node clipes/render.mjs 01-lowpoly /tmp/estilo-01.mp4
 ```
 Gera `/tmp/robo_still.png`. Aqui (Blender 4.0.2, só CPU) um quadro desses sai em ~2 s; a animação de 4 s em
 1280×720 levou 780 s na versão atual (a 1ª versão, sem eixo nas rodas, levou 740 s) (`prova/medida.json`).
+
+O filme A Garra (60 s, 1920×1080, com som) levou cerca de 42 horas de render, só no processador.
 
 ## Licença
 

@@ -10,7 +10,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Film by recipe — Claude Code builds your 3D film in Blender, with no video generator</title>
-<meta content="A free kit from INEMA. You describe the film and Claude Code builds an entire 3D commercial in Blender, the free 3D program, just by writing code. 3 finished films, 14 3D styles and a character guide." name="description"/>
+<meta content="A free kit from INEMA. You describe the film and Claude Code builds an entire 3D commercial in Blender, the free 3D program, just by writing code. 1 film ready to watch, 3 film prompts to fill in, 14 3D styles and a character guide." name="description"/>
 <meta content="Film by recipe — Claude builds your 3D film in Blender" property="og:title"/>
 <meta content="You describe the film. Claude builds it in Blender. No video generator. Free kit at inema.club, right on the internet." property="og:description"/>
 <meta content="https://inematds.github.io/filme-blender-claude/guia/assets/banner-en.jpg" property="og:image"/>
@@ -432,6 +432,10 @@
   .em-prod .play svg{width:22px;height:22px}
   .numeros.n5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
   .numeros.n5 .numero b{font-size:clamp(1.6rem,2.6vw,2rem)}
+  .film-real{margin:0;min-width:0}
+  .film-real video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111;border-radius:16px;border:1px solid var(--line)}
+  .film-real figcaption{margin-top:10px;color:var(--mut);font-size:.9rem}
+  .prova-h3{margin:26px 0 0;font-size:1.15rem}
   .prova-video{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
   @media (max-width:1000px){ .publicos.q4{grid-template-columns:repeat(2,minmax(0,1fr))} .decisoes{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:900px){ .filmes .jeito-l{grid-template-columns:1fr} }
@@ -474,7 +478,7 @@
 <span class="marcao"><span class="vigia">Film by recipe</span> <span class="esp repo">filme-blender-claude</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">You describe the film.</span> <span class="l">Claude builds it in Blender.</span> <span class="l"><em>No video generator.</em></span></span>
 </h1>
-<p class="lead">Stop paying a production company or a video generator to get a 3D commercial. You paste a prompt and approve; Claude Code builds the film in Blender, the free 3D program, just by writing code. That's the recipe film: 3 ready-made films, 14 3D styles and characters.</p>
+<p class="lead">Stop paying a production company or a video generator to get a 3D commercial. You paste a prompt and approve; Claude Code builds the film in Blender, the free 3D program, just by writing code. This is the recipe film: 3 film prompts to fill in, 14 3D styles and characters. One of the films, The Claw, is ready for you to watch.</p>
 </div>
 <figure class="f2 ilus"><span class="selo-ilus">Illustration</span><img alt="Film by recipe: Claude builds your 3D film in Blender" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -487,7 +491,7 @@
 <ul class="fatos">
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>A free and open kit. No 3D knowledge needed: you fill in a request and approve.</span></li>
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>You need Claude Code (paid Claude plan) and Blender, which is free.</span></li>
-<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Measured: a 4-second little robot rendered (generated frame by frame) in 780 s (current version), on the processor only, with no graphics card. Full films have not been tested here yet.</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Measured: The Claw, 60 seconds at 1920 × 1080, took about 42 hours to render (creating the film frame by frame), on the processor only, with no graphics card. The other two films have not been made here yet.</span></li>
 </ul>
 </div>
 <figure class="f1 ilus"><video aria-label="Little toy robot made with code only in Blender: it rolls in across the table and stops, looking at the camera" autoplay="" loop="" muted="" playsinline="" poster="../assets/robo-prova-capa.jpg" preload="metadata"><source src="../assets/robo-topo.mp4" type="video/mp4"/></video><span class="selo-ilus real">Made here, with code only · 4 s</span></figure>
@@ -498,7 +502,7 @@
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want a 3D film with a commercial look for your brand, your channel or your class, without paying a production company.</strong> In this free kit, Claude Code writes the code and Blender turns it into a film. It includes:</p>
 <ul class="tres-j">
-<li><b>3 ready-made films</b>: The Claw, The Night Shift Team and The Leap, in Portuguese;</li>
+<li><b>3 film prompts to fill in</b>: The Claw, The Night Shift Team and The Leap, in Portuguese. The Claw is already a film: you can watch it here;</li>
 <li><b>an atlas of 14 3D styles</b> in 7 families, each with its own recipe;</li>
 <li><b>a character guide</b>: 6 decisions and 5 recipes.</li>
 </ul>
@@ -571,11 +575,11 @@
 <!-- ========== OS 3 FILMES ========== -->
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 films</p>
-<h2>Three films ready for you to fill in</h2>
-<p class="sub">Each film is a prompt in Portuguese with brackets for you to swap out. The images are illustrations, not renders of the films.</p>
+<h2>Three film prompts for you to fill in</h2>
+<p class="sub">Each film is a prompt in Portuguese with brackets for you to replace. The Claw has been made here, and the video below is the result. For the other two, the images are illustrations, not renders.</p>
 <div class="jeitos-l filmes">
 <article class="jeito-l">
-<figure class="film" data-film=""><img alt="Arcade claw machine full of capsules in an empty laundromat at night" height="941" loading="lazy" src="../assets/filme-01-garra.jpg" width="1672"/><figcaption>Illustration</figcaption></figure>
+<figure class="film-real"><video aria-label="The Claw, a 60-second 3D film made in Blender: an arcade claw tries to grab a capsule in an empty laundromat at night" controls="" height="720" playsinline="" poster="../assets/a-garra-capa.jpg" preload="none" width="1280"><source src="../assets/a-garra.mp4" type="video/mp4"/></video><figcaption>Finished film · 60 s, with sound · made in Blender with code written by Claude. It is INEMA.CLUB's version of this prompt. The only image that came from outside is the logo.</figcaption></figure>
 <div class="jl-txt">
 <p class="num">Film 1</p>
 <h3>The Claw</h3>
@@ -895,10 +899,10 @@ First show me a sheet with it from the front, from the side and in an action pos
 <div class="bloco">
 <h3>The kit doesn't promise</h3>
 <ul class="lista">
-<li><div><strong>The 3 complete films, tested.</strong><span>Only the 4-second test was made here.</span></div></li>
+<li><div><strong>The 3 films tested.</strong><span>The Claw was made entirely here. The Night Shift Team and The Leap have not been made yet.</span></div></li>
 <li><div><strong>The open-window method (MCP), tested.</strong><span>The test used the windowless way.</span></div></li>
 <li><div><strong>Render on the graphics card.</strong><span>On this machine, Blender did not render on it.</span></div></li>
-<li><div><strong>Guide images as renders from the kit.</strong><span>These are illustrations of the styles and the films.</span></div></li>
+<li><div><strong>Guide images as renders from the kit.</strong><span>These are illustrations of the styles and films. The exceptions are the videos, all made with code: The Claw, the little robot and the style clips.</span></div></li>
 </ul>
 </div>
 </div>
@@ -927,7 +931,7 @@ First show me a sheet with it from the front, from the side and in an action pos
 <li><div><strong>Scene-to-video recorder</strong><span>turns the scene of a style into a silent MP4 video; needs Node, Playwright and ffmpeg installed.</span></div></li>
 <li><div><strong>Sample little robot</strong><span>builds a toy robot in Blender that rolls in, turns to the camera and blinks; it generates images, not the finished video.</span></div></li>
 <li><div><strong>Video proof, with the time measured</strong><span>shows the little robot in 4 seconds of video and records the 780 seconds the computer took to generate the images.</span></div></li>
-<li><div><strong>List of what hasn't been tested</strong><span>tells you what hasn't been tested yet, such as the 3 complete films and the use of the graphics card.</span></div></li>
+<li><div><strong>List of what hasn't been tested</strong><span>tells you what has not been tested yet, such as the films The Night Shift Team and The Leap and the use of a graphics card.</span></div></li>
 </ul>
 </div>
 </div>
@@ -972,7 +976,15 @@ First show me a sheet with it from the front, from the side and in an action pos
 <!-- ========== PROVA ========== -->
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>Measured in this kit: the little robot test</h2>
+<h2>Measured in this kit: a full film and the little robot test</h2>
+<h3 class="prova-h3">The Claw, the full film</h3>
+<div class="numeros">
+<div class="numero"><b>about 42 h</b><span>of rendering on a 20-core processor, shared with other jobs and with no graphics card. Long pauses were not counted.</span></div>
+<div class="numero"><b>1,227</b><span>images created for the film's 1,440 frames; still scenes reuse the same image.</span></div>
+<div class="numero"><b>102 s</b><span>per image, in a typical case.</span></div>
+<div class="numero"><b>1920×1080</b><span>resolution, at 24 frames per second.</span></div>
+</div>
+<h3 class="prova-h3">The little robot test</h3>
 <div class="numeros n5">
 <div class="numero"><b>780 s</b><span>of render time on a 20-core processor, with no graphics card. On an ordinary laptop, expect it to take longer.</span></div>
 <div class="numero"><b>96</b><span>frames: 4 seconds of film.</span></div>
@@ -980,7 +992,7 @@ First show me a sheet with it from the front, from the side and in an action pos
 <div class="numero"><b>48</b><span>samples per point: more samples, a cleaner image and a slower render.</span></div>
 <div class="numero"><b>4.0.2</b><span>Blender version, running on the processor only (20 cores).</span></div>
 </div>
-<p class="sub">Source: prova/medida.json, 28/11/2026.</p>
+<p class="sub">Source: prova/medida.json, 28/11/2026 (little robot) and December 26, 2026 (The Claw).</p>
 </div></section>
 <!-- ========== PERGUNTAS ========== -->
 <section id="perguntas"><div class="wrap"><div class="col">

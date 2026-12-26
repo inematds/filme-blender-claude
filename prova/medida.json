@@ -18,5 +18,18 @@
   "duracao_video_s": 4,
   "data": "2026-11-28",
   "mudou": "eixo, suportes e rodas com raios girando; entra de frente sem derrapar"
+ },
+ "a_garra": {
+  "imagens_geradas": 1227,
+  "quadros_do_filme": 1440,
+  "res": "1920x1080",
+  "amostras": 32,
+  "motor": "Cycles CPU (6 a 10 dos 20 núcleos, DGX Spark ARM64, máquina dividida com outros trabalhos)",
+  "blender": "4.0.2",
+  "horas_render_aprox": 42,
+  "segundos_por_imagem_mediana": 102,
+  "como_foi_medido": "soma dos intervalos entre as imagens gravadas; intervalos acima de 20 min (pausas e quedas) ficaram fora",
+  "duracao_video_s": 60,
+  "data": "2026-12-26"
  }
 }

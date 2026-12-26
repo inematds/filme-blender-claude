@@ -9,7 +9,8 @@
 **You want a 3D film that looks like a commercial for your brand, your channel or your class, without paying a production company.**
 In this free kit, Claude Code writes the code and Blender turns it into a film. It includes:
 
-- **3 ready-made films**: A Garra, A Equipe da Madrugada and O Salto, in Portuguese;
+- **3 film prompts to fill in**: A Garra (The Claw), A Equipe da Madrugada and O Salto, in Portuguese;
+- **[Watch The Claw: 60 seconds, made in Blender with code written by Claude](guia/assets/a-garra.mp4)**;
 - **an atlas of 14 3D styles** in 7 families, each with its own recipe and a clip made with code;
 - **a character guide**: 6 decisions and 5 recipes.
 
@@ -48,7 +49,7 @@ This kit helps you ask Claude Code for a 3D film for your brand, your channel or
 - **[Scene-to-video recorder](clipes/render.mjs)**: turns the scene of a style into a silent MP4 video; needs Node, Playwright and ffmpeg installed.
 - **[Sample little robot](exemplos/robo_prova.py)**: builds a toy robot in Blender that rolls in, turns to the camera and blinks; it generates images, not the finished video.
 - **[Video proof, with the time measured](prova)**: shows the little robot in 4 seconds of video and records the 780 seconds the computer took to generate the images.
-- **[List of what hasn't been tested](LIMITES.md)**: tells you what hasn't been tested yet, such as the 3 complete films and the use of the graphics card.
+- **[List of what hasn't been tested](LIMITES.md)**: tells you what has not been tested yet, such as the films The Night Shift Team and The Leap and the use of a graphics card.
 
 ## The process, from start to finish
 
@@ -98,6 +99,8 @@ node clipes/render.mjs 01-lowpoly /tmp/estilo-01.mp4
 ```
 Generates `/tmp/robo_still.png`. Here (Blender 4.0.2, CPU only) a frame like this comes out in ~2 s; the 4 s animation at
 1280×720 took 780 s in the current version (the 1st version, without wheel axles, took 740 s) (`prova/medida.json`).
+
+The film The Claw (60 s, 1920×1080, with sound) took about 42 hours to render, on the processor only.
 
 ## License
 

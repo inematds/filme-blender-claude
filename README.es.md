@@ -9,7 +9,8 @@
 **Quieres una película 3D con aspecto de comercial para tu marca, tu canal o tu clase, sin pagarle a una productora.**
 En este kit gratuito, Claude Code escribe el código y Blender lo convierte en película. Incluye:
 
-- **3 películas listas**: A Garra, A Equipe da Madrugada y O Salto, en portugués;
+- **3 pedidos de película para completar**: A Garra, A Equipe da Madrugada y O Salto, en portugués;
+- **[Mira la película A Garra: 60 segundos, hecha en Blender con código escrito por Claude](guia/assets/a-garra.mp4)**;
 - **un atlas de 14 estilos 3D** en 7 familias, cada uno con su receta y un clip hecho con código;
 - **una guía de personajes**: 6 decisiones y 5 recetas.
 
@@ -48,7 +49,7 @@ Este kit te ayuda a pedirle a Claude Code una película 3D de tu marca, tu canal
 - **[Grabador de las escenas en video](clipes/render.mjs)**: convierte la escena de un estilo en un video MP4 sin sonido; necesita Node, Playwright y ffmpeg instalados.
 - **[Robot pequeño de ejemplo](exemplos/robo_prova.py)**: arma en Blender un robot de juguete que entra rodando, gira hacia la cámara y parpadea; genera imágenes, no el video terminado.
 - **[Prueba en video, con el tiempo medido](prova)**: muestra el robot pequeño en 4 segundos de video y registra los 780 segundos que tardó la computadora en generar las imágenes.
-- **[Lista de lo que no se probó](LIMITES.md)**: avisa lo que todavía no se ha probado, como las 3 películas completas y el uso de la tarjeta gráfica.
+- **[Lista de lo que no se probó](LIMITES.md)**: avisa lo que todavía no se ha probado, como las películas A Equipe da Madrugada y O Salto y el uso de la tarjeta gráfica.
 
 ## El proceso, de principio a fin
 
@@ -98,6 +99,8 @@ node clipes/render.mjs 01-lowpoly /tmp/estilo-01.mp4
 ```
 Genera `/tmp/robo_still.png`. Aquí (Blender 4.0.2, solo CPU) un cuadro de estos sale en ~2 s; la animación de 4 s en
 1280×720 tardó 780 s en la versión actual (la 1.ª versión, sin eje en las ruedas, tardó 740 s) (`prova/medida.json`).
+
+La película A Garra (60 s, 1920×1080, con sonido) tardó cerca de 42 horas de render, solo en el procesador.
 
 ## Licencia
 

@@ -10,7 +10,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Filme por receita — o Claude Code monta o seu filme 3D no Blender, sem gerador de vídeo</title>
-<meta content="Kit grátis do INEMA. Você descreve o filme e o Claude Code monta um comercial 3D inteiro no Blender, o programa de 3D grátis, só escrevendo código. 3 filmes prontos, 14 estilos 3D e um guia de personagens." name="description"/>
+<meta content="Kit grátis do INEMA. Você descreve o filme e o Claude Code monta um comercial 3D inteiro no Blender, o programa de 3D grátis, só escrevendo código. 1 filme pronto para assistir, 3 pedidos de filme para preencher, 14 estilos 3D e um guia de personagens." name="description"/>
 <meta content="Filme por receita — o Claude monta o seu filme 3D no Blender" property="og:title"/>
 <meta content="Você descreve o filme. O Claude monta no Blender. Sem gerador de vídeo. Kit grátis no inema.club, direto na internet." property="og:description"/>
 <meta content="https://inematds.github.io/filme-blender-claude/guia/assets/banner.jpg" property="og:image"/>
@@ -432,6 +432,10 @@
   .em-prod .play svg{width:22px;height:22px}
   .numeros.n5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
   .numeros.n5 .numero b{font-size:clamp(1.6rem,2.6vw,2rem)}
+  .film-real{margin:0;min-width:0}
+  .film-real video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111;border-radius:16px;border:1px solid var(--line)}
+  .film-real figcaption{margin-top:10px;color:var(--mut);font-size:.9rem}
+  .prova-h3{margin:26px 0 0;font-size:1.15rem}
   .prova-video{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
   @media (max-width:1000px){ .publicos.q4{grid-template-columns:repeat(2,minmax(0,1fr))} .decisoes{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:900px){ .filmes .jeito-l{grid-template-columns:1fr} }
@@ -474,7 +478,7 @@
 <span class="marcao"><span class="vigia">Filme por receita</span> <span class="esp repo">filme-blender-claude</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Você descreve o filme.</span> <span class="l">O Claude monta no Blender.</span> <span class="l"><em>Sem gerador de vídeo.</em></span></span>
 </h1>
-<p class="lead">Pare de pagar produtora ou gerador de vídeo para ter um comercial 3D. Você cola um pedido e aprova; o Claude Code monta o filme no Blender, o programa de 3D grátis, só escrevendo código. Isso é o filme por receita: 3 filmes prontos, 14 estilos 3D e personagens.</p>
+<p class="lead">Pare de pagar produtora ou gerador de vídeo para ter um comercial 3D. Você cola um pedido e aprova; o Claude Code monta o filme no Blender, o programa de 3D grátis, só escrevendo código. Isso é o filme por receita: 3 pedidos de filme para preencher, 14 estilos 3D e personagens. Um dos filmes, A Garra, já está pronto para você assistir.</p>
 </div>
 <figure class="f2 ilus"><span class="selo-ilus">Ilustração</span><img alt="Filme por receita: o Claude monta o seu filme 3D no Blender" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -487,7 +491,7 @@
 <ul class="fatos">
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Kit grátis e aberto. Sem saber 3D: você preenche um pedido e aprova.</span></li>
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Precisa do Claude Code (plano pago do Claude) e do Blender, que é grátis.</span></li>
-<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Medido: um robozinho de 4 segundos renderizado (gerado quadro a quadro) em 780 s (versão atual), só no processador, sem placa de vídeo. Filmes completos ainda não foram testados aqui.</span></li>
+<li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span>Medido: A Garra, 60 segundos em 1920 × 1080, levou cerca de 42 horas de render (gerar o filme quadro a quadro), só no processador, sem placa de vídeo. Os outros dois filmes ainda não foram feitos aqui.</span></li>
 </ul>
 </div>
 <figure class="f1 ilus"><video aria-label="Robozinho de brinquedo feito só com código no Blender: entra rolando sobre a mesa e para olhando para a câmera" autoplay="" loop="" muted="" playsinline="" poster="assets/robo-prova-capa.jpg" preload="metadata"><source src="assets/robo-topo.mp4" type="video/mp4"/></video><span class="selo-ilus real">Feito aqui, só com código · 4 s</span></figure>
@@ -498,7 +502,7 @@
 <p class="kicker">Para que serve este kit</p>
 <p class="frase"><strong>Você quer um filme 3D com cara de comercial para a sua marca, o seu canal ou a sua aula, sem pagar produtora.</strong> Neste kit gratuito, o Claude Code escreve o código e o Blender transforma em filme. Ele traz:</p>
 <ul class="tres-j">
-<li><b>3 filmes prontos</b>: A Garra, A Equipe da Madrugada e O Salto, em português;</li>
+<li><b>3 pedidos de filme para preencher</b>: A Garra, A Equipe da Madrugada e O Salto, em português. A Garra já virou filme: dá para assistir aqui;</li>
 <li><b>um atlas de 14 estilos 3D</b> em 7 famílias, cada um com a sua receita;</li>
 <li><b>um guia de personagens</b>: 6 decisões e 5 receitas.</li>
 </ul>
@@ -571,11 +575,11 @@
 <!-- ========== OS 3 FILMES ========== -->
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Os 3 filmes</p>
-<h2>Três filmes prontos para você preencher</h2>
-<p class="sub">Cada filme é um pedido em português com colchetes para trocar. As imagens são ilustrações, não renders dos filmes.</p>
+<h2>Três pedidos de filme para você preencher</h2>
+<p class="sub">Cada filme é um pedido em português com colchetes para trocar. A Garra já foi feito aqui e o vídeo abaixo é o resultado. Nos outros dois, as imagens são ilustrações, não renders.</p>
 <div class="jeitos-l filmes">
 <article class="jeito-l">
-<figure class="film" data-film=""><img alt="Máquina de garra de fliperama cheia de cápsulas numa lavanderia vazia à noite" height="941" loading="lazy" src="assets/filme-01-garra.jpg" width="1672"/><figcaption>Ilustração</figcaption></figure>
+<figure class="film-real"><video aria-label="A Garra, filme 3D de 60 segundos feito no Blender: uma garra de fliperama tenta pegar uma cápsula numa lavanderia vazia à noite" controls="" height="720" playsinline="" poster="assets/a-garra-capa.jpg" preload="none" width="1280"><source src="assets/a-garra.mp4" type="video/mp4"/></video><figcaption>Filme pronto · 60 s, com som · feito no Blender com código escrito pelo Claude. É a versão do INEMA.CLUB para este pedido. A única imagem que veio de fora é a logo.</figcaption></figure>
 <div class="jl-txt">
 <p class="num">Filme 1</p>
 <h3>A Garra</h3>
@@ -895,10 +899,10 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <div class="bloco">
 <h3>O kit não promete</h3>
 <ul class="lista">
-<li><div><strong>Os 3 filmes completos testados.</strong><span>Aqui foi feita só a prova de 4 segundos.</span></div></li>
+<li><div><strong>Os 3 filmes testados.</strong><span>A Garra foi feito inteiro aqui. A Equipe da Madrugada e O Salto ainda não.</span></div></li>
 <li><div><strong>O jeito com a janela aberta (MCP) testado.</strong><span>A prova usou o jeito sem janela.</span></div></li>
 <li><div><strong>Render na placa de vídeo.</strong><span>Nesta máquina o Blender não renderizou nela.</span></div></li>
-<li><div><strong>Imagens do guia como renders do kit.</strong><span>São ilustrações dos estilos e dos filmes.</span></div></li>
+<li><div><strong>Imagens do guia como renders do kit.</strong><span>São ilustrações dos estilos e dos filmes. As exceções são os vídeos, todos feitos com código: A Garra, o robozinho e os clipes dos estilos.</span></div></li>
 </ul>
 </div>
 </div>
@@ -927,7 +931,7 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <li><div><strong>Gravador das cenas em vídeo</strong><span>transforma a cena de um estilo em vídeo MP4 sem som; precisa de Node, Playwright e ffmpeg instalados.</span></div></li>
 <li><div><strong>Robozinho de exemplo</strong><span>monta no Blender um robô de brinquedo que entra rolando, vira para a câmera e pisca; gera imagens, não o vídeo pronto.</span></div></li>
 <li><div><strong>Prova em vídeo, com o tempo medido</strong><span>mostra o robozinho em 4 segundos de vídeo e registra os 780 segundos que o computador levou para gerar as imagens.</span></div></li>
-<li><div><strong>Lista do que não foi testado</strong><span>avisa o que ainda não foi testado, como os 3 filmes completos e o uso da placa de vídeo.</span></div></li>
+<li><div><strong>Lista do que não foi testado</strong><span>avisa o que ainda não foi testado, como os filmes A Equipe da Madrugada e O Salto e o uso da placa de vídeo.</span></div></li>
 </ul>
 </div>
 </div>
@@ -972,7 +976,15 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <!-- ========== PROVA ========== -->
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Medido neste kit: a prova do robozinho</h2>
+<h2>Medido neste kit: um filme inteiro e a prova do robozinho</h2>
+<h3 class="prova-h3">A Garra, o filme inteiro</h3>
+<div class="numeros">
+<div class="numero"><b>cerca de 42 h</b><span>de render num processador de 20 núcleos, dividido com outros trabalhos e sem placa de vídeo. As pausas longas ficaram fora da conta.</span></div>
+<div class="numero"><b>1.227</b><span>imagens geradas para os 1.440 quadros do filme; as cenas paradas repetem imagem.</span></div>
+<div class="numero"><b>102 s</b><span>por imagem, no caso típico.</span></div>
+<div class="numero"><b>1920×1080</b><span>de resolução, a 24 quadros por segundo.</span></div>
+</div>
+<h3 class="prova-h3">A prova do robozinho</h3>
 <div class="numeros n5">
 <div class="numero"><b>780 s</b><span>de render num processador de 20 núcleos, sem placa de vídeo. Num notebook comum, conte com mais tempo.</span></div>
 <div class="numero"><b>96</b><span>quadros: 4 segundos de filme.</span></div>
@@ -980,7 +992,7 @@ Primeiro me mostre uma folha com ele de frente, de lado e numa pose de ação. E
 <div class="numero"><b>48</b><span>amostras por ponto: mais amostras, imagem mais limpa e render mais lento.</span></div>
 <div class="numero"><b>4.0.2</b><span>versão do Blender, rodando só no processador (20 núcleos).</span></div>
 </div>
-<p class="sub">Fonte: prova/medida.json, 28/11/2026.</p>
+<p class="sub">Fonte: prova/medida.json, 28/11/2026 (robozinho) e 26/12/2026 (A Garra).</p>
 </div></section>
 <!-- ========== PERGUNTAS ========== -->
 <section id="perguntas"><div class="wrap"><div class="col">
